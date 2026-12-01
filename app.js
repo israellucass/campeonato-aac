@@ -343,10 +343,15 @@
 
       els.spotlightCard.innerHTML = `
         <div class="strip-head">
-          <h2 class="strip-title">Próxima rodada: Rodada ${nextRound.numero}</h2>
+          <h2 class="strip-title"><span class="strip-title-light">Estamos na</span> <strong>Rodada ${nextRound.numero}</strong></h2>
           <span class="strip-meta ${isToday ? "" : "is-upcoming"}">${escapeHtml(statusLabel)}</span>
         </div>
-        <div class="strip-matches">${rowsHtml}</div>
+        <div class="strip-marquee">
+          <div class="strip-marquee-track">
+            <div class="strip-marquee-group">${rowsHtml}</div>
+            <div class="strip-marquee-group" aria-hidden="true">${rowsHtml}</div>
+          </div>
+        </div>
       `;
       return;
     }
