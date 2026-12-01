@@ -60,11 +60,13 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -201,8 +203,8 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  z-index: 50;
+  width: 100%;
+  z-index: 100;
   background-color: transparent;
   border-bottom: 1px solid transparent;
   transition-property: background-color, border-color, backdrop-filter;
@@ -528,6 +530,10 @@ img {
 
 /* Faixa horizontal da Próxima Rodada / Campeão (ancorada na base do Hero) */
 .matchday-strip {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   border-top: 1px solid var(--border-strong);
   border-bottom: 1px solid var(--border-subtle);
   background-color: rgba(11, 22, 41, 0.68);

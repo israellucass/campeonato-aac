@@ -966,7 +966,8 @@
   }
 
   function syncTopbarScroll() {
-    els.topbar.classList.toggle("is-scrolled", window.scrollY > 12);
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    els.topbar.classList.toggle("is-scrolled", scrollTop > 12);
   }
 
   function updateMatchField(scope, matchId, side, value) {
