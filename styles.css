@@ -471,12 +471,15 @@ img {
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 6vw, 5rem);
+  font-size: clamp(2.6rem, 5.8vw, 4.9rem);
   font-weight: 800;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -0.035em;
   color: #ffffff;
-  max-width: 14ch;
+}
+
+.hero-title-line {
+  display: block;
 }
 
 .hero-subtitle {
@@ -486,8 +489,12 @@ img {
   color: var(--text-secondary);
 }
 
+.hero-location-row {
+  margin-top: 14px;
+}
+
 .hero-cta-row {
-  margin-top: 22px;
+  margin-top: 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
