@@ -72,8 +72,8 @@ window.CAMPEONATO_AAC_DATA = {
     },
     {
       id: "monjauro",
-      nome: "Monjauro",
-      sigla: "MON",
+      nome: "Mounjaro",
+      sigla: "MOU",
       cor: "#E12D58",
       corEscura: "#6E1329",
       cabecaDeChave: "Gabriel",
