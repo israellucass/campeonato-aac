@@ -142,6 +142,10 @@ body.has-soccer-cursor summary {
   }
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -450,7 +454,11 @@ button {
   flex-shrink: 0;
 }
 
-.mascot-img {
+.mascot-[hidden] {
+  display: none !important;
+}
+
+img {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.58));
