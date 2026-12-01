@@ -1,0 +1,181 @@
+/**
+ * Dados oficiais do Campeonato — Associação Alto do Calhau
+ *
+ * COMO ATUALIZAR OS PLACARES MANUALMENTE:
+ * Basta preencher `golsCasa` e `golsFora` com números (ex: 2 e 1).
+ * Deixe como `null` para partidas ainda não realizadas.
+ * Você também pode usar o botão "Editar Placares" direto no site
+ * e clicar em "Exportar Dados" para gerar este arquivo atualizado.
+ */
+window.CAMPEONATO_AAC_DATA = {
+  titulo: "Campeonato AAC",
+  subtitulo: "Associação Alto do Calhau",
+  edicao: "Dezembro • Pontos Corridos + Mata-Mata",
+  regras: {
+    duracaoMinutos: 30,
+    tempos: "2×15 min",
+    intervaloMinutos: 5,
+    atletasEmCampo: 7,
+    limiteFaltasColetivas: 6,
+    diasSemana: "Terças e Quintas-feiras",
+    horarioInicio: "20h00",
+    vitoriaPontos: 3,
+    empatePontos: 1,
+    derrotaPontos: 0,
+    classificadosMataMata: 4
+  },
+  times: [
+    {
+      id: "maconhistas",
+      nome: "Maconhistas",
+      sigla: "MAC",
+      cor: "#19A957",
+      corEscura: "#0E4D2B",
+      cabecaDeChave: "Arthur",
+      elenco: ["Wilson (fixo)", "Kaio", "Ricardo M", "Jamil", "Garcia", "Ramon", "PTK", "Mateus Danone"]
+    },
+    {
+      id: "tadalados",
+      nome: "Tadalados",
+      sigla: "TAD",
+      cor: "#2563EB",
+      corEscura: "#16337A",
+      cabecaDeChave: "João",
+      elenco: ["Barros (fixo)", "Digão", "Wesley", "Pedrinho", "Tibério", "Darlison", "Jean Galvão", "Welder"]
+    },
+    {
+      id: "alcoolatras",
+      nome: "Alcoólatras",
+      sigla: "ALC",
+      cor: "#E5A00D",
+      corEscura: "#6B4707",
+      cabecaDeChave: "Weslly",
+      elenco: ["Guga (fixo)", "Diego", "Luís", "Jarbas (Jabi)", "Mineiro", "Paulo Rocha", "Leandro"]
+    },
+    {
+      id: "cachorro-preta",
+      nome: "Cachorra Preta",
+      sigla: "CAP",
+      cor: "#F05A1F",
+      corEscura: "#7A280A",
+      cabecaDeChave: "Clebinho",
+      elenco: ["André (fixo)", "Luiz", "Jonas Marques", "Cleo", "Giuliano", "Cadidi", "Ribeiro"]
+    },
+    {
+      id: "os-nao-transa",
+      nome: "Os Não Transa",
+      sigla: "ONT",
+      cor: "#06A3B8",
+      corEscura: "#0B4C59",
+      cabecaDeChave: "Fred",
+      elenco: ["Bruno (fixo)", "Mister", "Ronilson", "Raylson", "Danilo", "Dayvidson", "Luis Eduardo"]
+    },
+    {
+      id: "monjauro",
+      nome: "Monjauro",
+      sigla: "MON",
+      cor: "#E12D58",
+      corEscura: "#6E1329",
+      cabecaDeChave: "Gabriel",
+      elenco: ["Laercio (fixo)", "Celsinho", "Pimenta", "Igor", "Thiago Borgneth", "Rodolfo", "Luis Carlos"]
+    }
+  ],
+  rodadas: [
+    {
+      numero: 1,
+      data: "01/12",
+      dataIso: "2026-12-01",
+      diaSemana: "Terça-feira",
+      jogos: [
+        { id: "r1-j1", horario: "20:00", casa: "maconhistas", fora: "tadalados", golsCasa: null, golsFora: null },
+        { id: "r1-j2", horario: "20:30", casa: "alcoolatras", fora: "cachorro-preta", golsCasa: null, golsFora: null },
+        { id: "r1-j3", horario: "21:00", casa: "os-nao-transa", fora: "monjauro", golsCasa: null, golsFora: null }
+      ]
+    },
+    {
+      numero: 2,
+      data: "03/12",
+      dataIso: "2026-12-03",
+      diaSemana: "Quinta-feira",
+      jogos: [
+        { id: "r2-j1", horario: "20:00", casa: "maconhistas", fora: "alcoolatras", golsCasa: null, golsFora: null },
+        { id: "r2-j2", horario: "20:30", casa: "tadalados", fora: "os-nao-transa", golsCasa: null, golsFora: null },
+        { id: "r2-j3", horario: "21:00", casa: "cachorro-preta", fora: "monjauro", golsCasa: null, golsFora: null }
+      ]
+    },
+    {
+      numero: 3,
+      data: "08/12",
+      dataIso: "2026-12-08",
+      diaSemana: "Terça-feira",
+      jogos: [
+        { id: "r3-j1", horario: "20:00", casa: "maconhistas", fora: "cachorro-preta", golsCasa: null, golsFora: null },
+        { id: "r3-j2", horario: "20:30", casa: "tadalados", fora: "monjauro", golsCasa: null, golsFora: null },
+        { id: "r3-j3", horario: "21:00", casa: "alcoolatras", fora: "os-nao-transa", golsCasa: null, golsFora: null }
+      ]
+    },
+    {
+      numero: 4,
+      data: "10/12",
+      dataIso: "2026-12-10",
+      diaSemana: "Quinta-feira",
+      jogos: [
+        { id: "r4-j1", horario: "20:00", casa: "maconhistas", fora: "os-nao-transa", golsCasa: null, golsFora: null },
+        { id: "r4-j2", horario: "20:30", casa: "tadalados", fora: "cachorro-preta", golsCasa: null, golsFora: null },
+        { id: "r4-j3", horario: "21:00", casa: "alcoolatras", fora: "monjauro", golsCasa: null, golsFora: null }
+      ]
+    },
+    {
+      numero: 5,
+      data: "15/12",
+      dataIso: "2026-12-15",
+      diaSemana: "Terça-feira",
+      jogos: [
+        { id: "r5-j1", horario: "20:00", casa: "maconhistas", fora: "monjauro", golsCasa: null, golsFora: null },
+        { id: "r5-j2", horario: "20:30", casa: "tadalados", fora: "alcoolatras", golsCasa: null, golsFora: null },
+        { id: "r5-j3", horario: "21:00", casa: "cachorro-preta", fora: "os-nao-transa", golsCasa: null, golsFora: null }
+      ]
+    }
+  ],
+  mataMata: {
+    semifinais: {
+      data: "17/12",
+      dataIso: "2026-12-17",
+      diaSemana: "Quinta-feira",
+      jogos: [
+        {
+          id: "sf-1",
+          titulo: "Semifinal 1",
+          horario: "20:00",
+          seedCasa: 1,
+          seedFora: 4,
+          golsCasa: null,
+          golsFora: null,
+          penCasa: null,
+          penFora: null
+        },
+        {
+          id: "sf-2",
+          titulo: "Semifinal 2",
+          horario: "20:30",
+          seedCasa: 2,
+          seedFora: 3,
+          golsCasa: null,
+          golsFora: null,
+          penCasa: null,
+          penFora: null
+        }
+      ]
+    },
+    final: {
+      id: "grande-final",
+      titulo: "Grande Final",
+      opcaoData: "a-definir", // "a-definir" | "sexta" (18/12) | "sabado" (19/12)
+      horario: "20:00",
+      golsCasa: null,
+      golsFora: null,
+      penCasa: null,
+      penFora: null
+    }
+  }
+};

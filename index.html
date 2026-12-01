@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campeonato AAC, Associação Alto do Calhau</title>
+  <meta name="description" content="Acompanhe placares, rodadas, classificação e mata-mata do Campeonato da Associação Alto do Calhau. Jogos às terças e quintas a partir das 20h.">
+  <meta name="theme-color" content="#060E1B">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navegação principal (transparente no topo sobre o hero; ganha superfície ao rolar) -->
+  <header class="topbar" id="topbar">
+    <div class="club-stripe" aria-hidden="true">
+      <span style="--stripe:#0097A7"></span>
+      <span style="--stripe:#149B57"></span>
+      <span style="--stripe:#39B54A"></span>
+      <span style="--stripe:#0E4EB5"></span>
+      <span style="--stripe:#F26522"></span>
+      <span style="--stripe:#DF3B1A"></span>
+    </div>
+
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand" aria-label="Início, Campeonato Associação Alto do Calhau">
+        <img src="assets/mascote.png" alt="" class="brand-logo" width="34" height="38">
+        <span class="brand-name">Campeonato AAC</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Seções da página">
+        <a href="#classificacao">Classificação</a>
+        <a href="#rodadas">Rodadas</a>
+        <a href="#mata-mata">Mata-mata</a>
+        <a href="#elencos">Elencos</a>
+        <a href="#regulamento">Regulamento</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-toggle-editor" class="btn btn-editor" aria-pressed="false" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Editar placares</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra do Modo Organizador (exibida apenas durante edição) -->
+    <div id="organizer-bar" class="organizer-bar" hidden>
+      <div class="container organizer-inner">
+        <p class="organizer-status">
+          <strong>Modo organizador ativo:</strong> digite os gols nas partidas para recalcular tabela e mata-mata na hora.
+        </p>
+        <div class="organizer-actions">
+          <button type="button" id="btn-simulate" class="btn btn-ghost-sm">Simular jogos</button>
+          <button type="button" id="btn-export" class="btn btn-primary-sm">Exportar dados</button>
+          <button type="button" id="btn-reset" class="btn btn-danger-sm">Limpar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero Poster de Futebol Noturno (sangra até y = 0) -->
+    <section class="hero" aria-label="Apresentação do Campeonato">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-stage">
+        <div class="hero-poster">
+          <div class="hero-mascot-wrap">
+            <img
+              src="assets/mascote.png"
+              alt="Mascote oficial da Associação Alto do Calhau: escudo azul com listras verdes e laranjas, estrela dourada e chuteiras sobre a bola"
+              class="mascot-img"
+              width="290"
+              height="326"
+            >
+          </div>
+
+          <div class="hero-headline-block">
+            <h1 class="hero-title">Campeonato Alto do Calhau</h1>
+            <p class="hero-subtitle">
+              Seis equipes em turno único às terças e quintas a partir das 20h, com semifinais dia 17/12 e final no fim de semana.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#rodadas" class="btn btn-hero-primary">Acompanhar rodadas</a>
+              <a
+                href="https://maps.app.goo.gl/xgog7Rip8gc7mL216"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-location-link"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Campo da Associação, ao lado do Beer Bar</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Faixa horizontal de Destaque da Próxima Rodada ou Campeão -->
+        <aside class="matchday-strip" id="spotlight-card" aria-label="Destaque da rodada"></aside>
+      </div>
+    </section>
+
+    <!-- Seção Principal: Tabela de Classificação + Jogos por Rodada -->
+    <section class="container main-board" aria-label="Classificação e partidas">
+      <!-- Coluna 1: Tabela de Classificação -->
+      <div class="board-standings" id="classificacao">
+        <div class="section-header">
+          <h2 class="section-title">Classificação</h2>
+          <span class="section-meta" id="standings-progress-note">Quatro primeiros avançam às semifinais</span>
+        </div>
+
+        <div class="surface standings-surface">
+          <div class="table-scroll">
+            <table class="standings-table" aria-label="Classificação do Campeonato AAC">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-pos" title="Posição">Pos</th>
+                  <th scope="col" class="col-team">Time</th>
+                  <th scope="col" class="col-pts" title="Pontos">Pts</th>
+                  <th scope="col" class="col-num" title="Jogos">J</th>
+                  <th scope="col" class="col-num" title="Vitórias">V</th>
+                  <th scope="col" class="col-num" title="Empates">E</th>
+                  <th scope="col" class="col-num" title="Derrotas">D</th>
+                  <th scope="col" class="col-num col-hide-xs" title="Gols marcados">GP</th>
+                  <th scope="col" class="col-num col-hide-xs" title="Gols sofridos">GC</th>
+                  <th scope="col" class="col-num" title="Saldo de gols">SG</th>
+                  <th scope="col" class="col-form col-hide-sm" title="Últimos jogos">Últimos</th>
+                </tr>
+              </thead>
+              <tbody id="standings-body"></tbody>
+            </table>
+          </div>
+
+          <div class="standings-footer">
+            <div class="legend-row">
+              <span class="legend-item"><i class="legend-swatch swatch-gold" aria-hidden="true"></i>Líder</span>
+              <span class="legend-item"><i class="legend-swatch swatch-g4" aria-hidden="true"></i>Semifinais (1º ao 4º)</span>
+              <span class="legend-tip">Toque em um time para filtrar seus jogos</span>
+            </div>
+            <p class="tiebreaker-note">
+              <strong>Desempate (Art. 12º):</strong> vitórias, confronto direto (entre 2 equipes), saldo de gols, gols marcados, menos gols sofridos, cartões vermelhos, cartões amarelos e sorteio.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Rodadas & Placares -->
+      <div class="board-matches" id="rodadas">
+        <div class="section-header">
+          <h2 class="section-title">Jogos e placares</h2>
+          <div id="active-team-filter" class="team-filter-wrap" hidden></div>
+        </div>
+
+        <div class="round-tabs" id="round-tabs" role="tablist" aria-label="Filtrar por rodada"></div>
+
+        <div class="rounds-list" id="rounds-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Seção Fase Final: Mata-Mata -->
+    <section class="container knockout-section" id="mata-mata" aria-label="Semifinais e Grande Final">
+      <div class="section-header">
+        <h2 class="section-title">Semifinais e grande final</h2>
+        <p id="knockout-status-note" class="section-meta"></p>
+      </div>
+
+      <div class="bracket-shell" id="bracket-container"></div>
+    </section>
+
+    <!-- Seção Elencos Oficiais -->
+    <section class="container rosters-section" id="elencos" aria-label="Elencos oficiais das equipes">
+      <div class="section-header">
+        <h2 class="section-title">Elencos oficiais</h2>
+        <p class="section-meta" id="rosters-summary-note">6 equipes inscritas</p>
+      </div>
+
+      <div class="rosters-grid" id="rosters-grid"></div>
+    </section>
+
+    <!-- Seção Regulamento Oficial -->
+    <section class="container rules-section" id="regulamento" aria-label="Regulamento Oficial do Campeonato AAC">
+      <div class="section-header">
+        <h2 class="section-title">Regulamento oficial</h2>
+        <button type="button" id="btn-toggle-regulamento" class="btn btn-ghost-sm" aria-expanded="false">
+          Expandir todos os capítulos
+        </button>
+      </div>
+
+      <!-- Resumo editorial em 4 colunas com divisórias limpas (sem caixas aninhadas) -->
+      <div class="rules-summary-strip">
+        <div class="rule-summary-item">
+          <h3>Fut 7 e tempo de jogo</h3>
+          <p>7 atletas em campo (6 linha e 1 goleiro), substituições ilimitadas e mínimo de 4 para seguir. Dois tempos de 15 minutos com 5 minutos de intervalo.</p>
+        </div>
+        <div class="rule-summary-item">
+          <h3>Faltas e carrinho proibido</h3>
+          <p>Carrinho é falta mesmo sem contato e gera cartão quando atinge o adversário. Limite de 6 faltas coletivas; da 7ª em diante, tiro livre sem barreira.</p>
+        </div>
+        <div class="rule-summary-item">
+          <h3>Cartões e suspensões</h3>
+          <p>Amarelo tira o atleta por 2 minutos com o time jogando com um a menos. Vermelho expulsa definitivamente e suspende o atleta na rodada seguinte.</p>
+        </div>
+        <div class="rule-summary-item">
+          <h3>Pênaltis no mata-mata e W.O.</h3>
+          <p>Empate nas semifinais ou na final vai para 3 cobranças de pênaltis por equipe e alternadas. Ausência sem justificativa aceita resulta em W.O. de 3 x 0.</p>
+        </div>
+      </div>
+
+      <!-- Texto integral do Regulamento Oficial (Capítulos I a VI, preservado na íntegra) -->
+      <div class="reg-document">
+        <div class="reg-doc-head">
+          <h3 class="reg-doc-title">Texto integral: Capítulos I a VI</h3>
+          <span class="reg-doc-count">20 artigos oficiais</span>
+        </div>
+
+        <div class="reg-chapters">
+          <!-- Capítulo I -->
+          <details class="reg-chapter" open>
+            <summary class="reg-summary">
+              <span class="reg-chapter-name">Capítulo I: Da Competição</span>
+              <span class="reg-chapter-range">Art. 1º a 3º</span>
+              <svg class="reg-chevron icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="reg-body">
+              <div class="reg-article">
+                <span class="art-label">Art. 1º</span>
+                <div class="art-content">
+                  <p>O Campeonato AAC será disputado por 06 (seis) equipes, em competição organizada pela Associação Alto do Calhau.</p>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 2º</span>
+                <div class="art-content">
+                  <p>O campeonato será dividido em duas fases:</p>
+                  <ul class="reg-list">
+                    <li><strong>Primeira fase:</strong> todos contra todos, em turno único.</li>
+                    <li><strong>Semifinais:</strong> classificação das 04 (quatro) melhores equipes.</li>
+                    <li><strong>Final:</strong> confronto entre os vencedores das semifinais.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 3º</span>
+                <div class="art-content">
+                  <p>Todas as equipes deverão enfrentar as demais uma única vez na primeira fase, totalizando 15 partidas.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Capítulo II -->
+          <details class="reg-chapter">
+            <summary class="reg-summary">
+              <span class="reg-chapter-name">Capítulo II: Das Regras das Partidas</span>
+              <span class="reg-chapter-range">Art. 4º a 7º</span>
+              <svg class="reg-chevron icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="reg-body">
+              <div class="reg-article">
+                <span class="art-label">Art. 4º</span>
+                <div class="art-content">
+                  <p class="art-heading">Composição das equipes</p>
+                  <ul class="reg-list">
+                    <li>Cada equipe jogará com 07 atletas em campo, sendo 06 jogadores de linha e 01 goleiro.</li>
+                    <li>As substituições serão ilimitadas, podendo o atleta substituído retornar à partida.</li>
+                    <li>Cada equipe deverá apresentar atletas em condições de jogo.</li>
+                    <li>A partida não poderá continuar caso uma equipe fique com menos de 04 atletas.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 5º</span>
+                <div class="art-content">
+                  <p class="art-heading">Duração dos jogos</p>
+                  <ul class="reg-list">
+                    <li>Cada partida terá 02 tempos de 15 minutos.</li>
+                    <li>Intervalo de 05 minutos entre os tempos.</li>
+                    <li>O cronômetro será controlado pela arbitragem.</li>
+                    <li>Acréscimos poderão ser concedidos pelo árbitro em situações de interrupção relevante.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 6º</span>
+                <div class="art-content">
+                  <p class="art-heading">Das faltas</p>
+                  <ul class="reg-list">
+                    <li>Toda infração deverá ser marcada pela arbitragem.</li>
+                    <li>É proibido dar carrinho para disputar ou interceptar a bola.</li>
+                    <li>Carrinho será considerado falta, mesmo sem contato com o adversário.</li>
+                    <li>Carrinho com contato no adversário será punido com cartão amarelo, podendo receber cartão vermelho direto dependendo da gravidade.</li>
+                    <li>Faltas serão cobradas conforme determinação da arbitragem.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 7º</span>
+                <div class="art-content">
+                  <p class="art-heading">Das faltas coletivas</p>
+                  <ul class="reg-list">
+                    <li>Cada equipe terá o limite de 06 faltas coletivas por partida.</li>
+                    <li>A partir da 07ª falta coletiva, será concedida cobrança de tiro livre direto sem barreira, em local determinado pela arbitragem.</li>
+                    <li>Caso a infração que originar a cobrança seja cometida dentro da área, será marcada penalidade máxima.</li>
+                    <li>A contagem de faltas será zerada somente ao término da partida.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Capítulo III -->
+          <details class="reg-chapter">
+            <summary class="reg-summary">
+              <span class="reg-chapter-name">Capítulo III: Dos Cartões e Punições</span>
+              <span class="reg-chapter-range">Art. 8º a 10º</span>
+              <svg class="reg-chevron icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="reg-body">
+              <div class="reg-article">
+                <span class="art-label art-label-yellow">Art. 8º</span>
+                <div class="art-content">
+                  <p class="art-heading">Cartão amarelo</p>
+                  <ul class="reg-list">
+                    <li>O atleta que receber cartão amarelo deverá deixar o campo imediatamente.</li>
+                    <li>A equipe permanecerá com um jogador a menos durante 02 minutos.</li>
+                    <li>Após o cumprimento dos 02 minutos, poderá retornar o atleta punido ou entrar um substituto, conforme autorização da arbitragem.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label art-label-red">Art. 9º</span>
+                <div class="art-content">
+                  <p class="art-heading">Cartão vermelho</p>
+                  <ul class="reg-list">
+                    <li>O atleta que receber dois cartões amarelos na mesma partida receberá cartão vermelho e será expulso.</li>
+                    <li>O cartão vermelho direto também implicará expulsão imediata.</li>
+                    <li>O atleta expulso não poderá retornar à partida.</li>
+                    <li>A equipe deverá permanecer com um jogador a menos durante o restante do jogo.</li>
+                    <li>Todo atleta expulso deverá cumprir suspensão automática de 01 partida, na rodada seguinte em que sua equipe jogar.</li>
+                    <li>A comissão organizadora poderá aplicar punições adicionais em casos de agressão, ameaça ou conduta antidesportiva grave.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 10º</span>
+                <div class="art-content">
+                  <p class="art-heading">Conduta disciplinar</p>
+                  <ul class="reg-list">
+                    <li>Agressões físicas, ameaças e ofensas graves contra árbitros, atletas ou organização não serão toleradas.</li>
+                    <li>Brigas generalizadas poderão resultar na exclusão de atletas ou equipes da competição.</li>
+                    <li>A arbitragem deverá registrar ocorrências relevantes na súmula.</li>
+                    <li>A comissão organizadora será responsável pela análise de situações disciplinares.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Capítulo IV -->
+          <details class="reg-chapter">
+            <summary class="reg-summary">
+              <span class="reg-chapter-name">Capítulo IV: Da Pontuação e Classificação</span>
+              <span class="reg-chapter-range">Art. 11º e 12º</span>
+              <svg class="reg-chevron icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="reg-body">
+              <div class="reg-article">
+                <span class="art-label">Art. 11º</span>
+                <div class="art-content">
+                  <p class="art-heading">Pontuação</p>
+                  <p>A pontuação será distribuída da seguinte forma:</p>
+                  <ul class="reg-list">
+                    <li><strong>Vitória:</strong> 03 pontos.</li>
+                    <li><strong>Empate:</strong> 01 ponto.</li>
+                    <li><strong>Derrota:</strong> 00 pontos.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 12º</span>
+                <div class="art-content">
+                  <p class="art-heading">Critérios de desempate</p>
+                  <p>Em caso de empate na classificação da primeira fase, serão utilizados os seguintes critérios, nesta ordem:</p>
+                  <ol class="reg-ordered-list">
+                    <li>Maior número de vitórias.</li>
+                    <li>Confronto direto (quando houver empate entre duas equipes).</li>
+                    <li>Maior saldo de gols.</li>
+                    <li>Maior número de gols marcados.</li>
+                    <li>Menor número de gols sofridos.</li>
+                    <li>Menor número de cartões vermelhos.</li>
+                    <li>Menor número de cartões amarelos.</li>
+                    <li>Sorteio realizado pela organização.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Capítulo V -->
+          <details class="reg-chapter">
+            <summary class="reg-summary">
+              <span class="reg-chapter-name">Capítulo V: Das Semifinais e Final</span>
+              <span class="reg-chapter-range">Art. 13º a 15º</span>
+              <svg class="reg-chevron icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="reg-body">
+              <div class="reg-article">
+                <span class="art-label">Art. 13º</span>
+                <div class="art-content">
+                  <p class="art-heading">Semifinais</p>
+                  <p>Ao término da primeira fase, as quatro equipes mais bem classificadas avançarão para as semifinais. Os confrontos serão definidos da seguinte maneira:</p>
+                  <ul class="reg-list">
+                    <li><strong>Semifinal 1:</strong> 1º colocado x 4º colocado.</li>
+                    <li><strong>Semifinal 2:</strong> 2º colocado x 3º colocado.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 14º</span>
+                <div class="art-content">
+                  <p class="art-heading">Final</p>
+                  <p>Os vencedores das duas semifinais disputarão a grande final do Campeonato AAC.</p>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 15º</span>
+                <div class="art-content">
+                  <p class="art-heading">Critério de desempate no mata-mata</p>
+                  <p>Em caso de empate no tempo regulamentar das semifinais ou da final:</p>
+                  <ul class="reg-list">
+                    <li>Serão realizadas 03 cobranças de penalidades máximas para cada equipe.</li>
+                    <li>Persistindo o empate, as cobranças serão alternadas, uma para cada equipe, até que seja definido o vencedor.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Capítulo VI -->
+          <details class="reg-chapter">
+            <summary class="reg-summary">
+              <span class="reg-chapter-name">Capítulo VI: Das Disposições Gerais</span>
+              <span class="reg-chapter-range">Art. 16º a 20º</span>
+              <svg class="reg-chevron icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="reg-body">
+              <div class="reg-article">
+                <span class="art-label">Art. 16º</span>
+                <div class="art-content">
+                  <p>Todas as equipes deverão respeitar os horários estabelecidos na tabela oficial de jogos.</p>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 17º</span>
+                <div class="art-content">
+                  <p>A equipe que não comparecer para a partida, sem justificativa aceita pela organização, poderá ser declarada perdedora por W.O., com placar administrativo de 3 x 0 para o adversário.</p>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 18º</span>
+                <div class="art-content">
+                  <p>Os atletas deverão respeitar as decisões da arbitragem, sendo proibidas atitudes que prejudiquem o andamento da competição.</p>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 19º</span>
+                <div class="art-content">
+                  <p>A comissão organizadora terá autoridade para resolver situações não previstas neste regulamento, buscando sempre preservar a igualdade, o respeito e a integridade da competição.</p>
+                </div>
+              </div>
+              <div class="reg-article">
+                <span class="art-label">Art. 20º</span>
+                <div class="art-content">
+                  <p>Ao participar do campeonato, todas as equipes e atletas declaram estar de acordo com as regras estabelecidas neste regulamento.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="reg-motto">
+          <span class="reg-motto-org">Associação Alto do Calhau (AAC)</span>
+          <p>Que vença o melhor! Respeito, competitividade e espírito esportivo acima de tudo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/mascote.png" alt="" width="28" height="32" loading="lazy">
+        <span><strong>Associação Alto do Calhau</strong>, Campeonato Oficial</span>
+      </div>
+      <div class="footer-meta-group">
+        <a
+          href="https://maps.app.goo.gl/xgog7Rip8gc7mL216"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-location-link"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Campo da Associação, ao lado do Beer Bar</span>
+        </a>
+        <span class="footer-meta">Terças e quintas às 20h, dois tempos de 15 min, Fut 7</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Exportação de Dados -->
+  <dialog id="export-dialog" class="modal-dialog" aria-labelledby="export-dialog-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 id="export-dialog-title">Exportar placares oficiais</h3>
+          <p class="modal-subtitle">Copie ou baixe o arquivo <code>campeonato-data.js</code> atualizado para publicar no site.</p>
+        </div>
+        <button type="button" id="btn-close-export" class="btn-icon-close" aria-label="Fechar janela">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <textarea id="export-code" class="export-code" readonly spellcheck="false" aria-label="Código atualizado de campeonato-data.js"></textarea>
+      <div class="modal-footer">
+        <span id="export-feedback" class="export-feedback" role="status" aria-live="polite"></span>
+        <div class="modal-actions">
+          <button type="button" id="btn-copy-export" class="btn btn-ghost-sm">Copiar código</button>
+          <button type="button" id="btn-download-export" class="btn btn-primary-sm">Baixar campeonato-data.js</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Cursor animado de bola de futebol (apenas desktop com mouse) -->
+  <div class="soccer-cursor" id="soccer-cursor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10" fill="#f4f7fc" stroke="#060e1b" stroke-width="1.5"/>
+      <polygon points="12,7 15.5,9.5 14.2,13.5 9.8,13.5 8.5,9.5" fill="#060e1b"/>
+      <path d="M12 2v5M15.5 9.5l5-1.5M14.2 13.5l3.3 5M9.8 13.5l-3.3 5M8.5 9.5l-5-1.5" stroke="#060e1b" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <script src="campeonato-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
