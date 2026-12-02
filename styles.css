@@ -1095,6 +1095,142 @@ img {
   max-width: 65ch;
 }
 
+/* Banner de Artilharia (logo abaixo da Classificação) */
+.scorers-banner {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(245, 197, 24, 0.34);
+  border-top: 3px solid var(--aac-gold);
+  background:
+    radial-gradient(ellipse 65% 110% at 12% 0%, rgba(245, 197, 24, 0.16), transparent 68%),
+    linear-gradient(155deg, rgba(16, 32, 59, 0.96) 0%, var(--bg-surface) 100%);
+  box-shadow: var(--shadow-surface);
+}
+
+.scorer-leader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.scorer-kicker {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--aac-gold);
+  line-height: 1.2;
+}
+
+.scorer-leader-name {
+  margin: 4px 0 10px;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.scorer-leader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.scorer-leader-team {
+  font-weight: 600;
+}
+
+.scorer-leader-goals {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  color: var(--aac-gold);
+  font-variant-numeric: tabular-nums;
+  padding-left: 4px;
+}
+
+.scorer-leader-goals strong {
+  font-weight: 800;
+}
+
+.scorer-runners {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 18px;
+  min-width: 0;
+}
+
+.scorer-runner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 0;
+}
+
+.scorer-runner:first-child {
+  padding-top: 0;
+}
+
+.scorer-runner:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.scorer-runner-rank {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--text-muted);
+  width: 18px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.scorer-runner-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.25;
+}
+
+.scorer-runner-name {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scorer-runner-team {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scorer-runner-goals {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ==========================================================================
    Connected Segmented Round Tabs + Clean Match List (Sem Card-in-Card)
    ========================================================================== */
@@ -2494,6 +2630,19 @@ img {
   .legend-tip {
     margin-left: 0;
     width: 100%;
+  }
+
+  .scorers-banner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .scorer-runners {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding-left: 0;
+    padding-top: 12px;
   }
 
   .reg-summary {

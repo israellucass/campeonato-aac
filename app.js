@@ -86,6 +86,7 @@
     spotlightCard: document.getElementById("spotlight-card"),
     standingsProgressNote: document.getElementById("standings-progress-note"),
     standingsBody: document.getElementById("standings-body"),
+    scorersBanner: document.getElementById("scorers-banner"),
     activeTeamFilter: document.getElementById("active-team-filter"),
     roundTabs: document.getElementById("round-tabs"),
     roundsList: document.getElementById("rounds-list"),
@@ -954,12 +955,99 @@
       .join("");
   }
 
+  function parseScorerEntry(entry) {
+    const match = String(entry).trim().match(/^(.*?)\s*\((\d+)\)$/);
+    if (match) {
+      return { name: match[1].trim(), goals: Number.parseInt(match[2], 10) };
+    }
+    return { name: String(entry).trim(), goals: 1 };
+  }
+
+  function computeTopScorers(standings) {
+    const teamMap = getTeamMap();
+    const teamRank = new Map();
+    standings.rows.forEach((row, idx) => teamRank.set(row.team.id, idx));
+
+    const totals = new Map();
+    const addScorers = (list, teamId) => {
+      if (!Array.isArray(list)) return;
+      for (const entry of list) {
+        const { name, goals } = parseScorerEntry(entry);
+        if (!name || goals <= 0) continue;
+        const key = `${teamId}|${name.toLowerCase()}`;
+        const prev = totals.get(key) || { name, team: teamMap.get(teamId), goals: 0 };
+        prev.goals += goals;
+        totals.set(key, prev);
+      }
+    };
+
+    for (const rodada of appState.data.rodadas) {
+      for (const jogo of rodada.jogos) {
+        addScorers(jogo.artilheirosCasa, jogo.casa);
+        addScorers(jogo.artilheirosFora, jogo.fora);
+      }
+    }
+
+    return Array.from(totals.values()).sort((a, b) => {
+      if (b.goals !== a.goals) return b.goals - a.goals;
+      const rankA = teamRank.get(a.team?.id) ?? 99;
+      const rankB = teamRank.get(b.team?.id) ?? 99;
+      if (rankA !== rankB) return rankA - rankB;
+      return a.name.localeCompare(b.name, "pt-BR");
+    });
+  }
+
+  function renderScorersBanner(standings) {
+    if (!els.scorersBanner) return;
+    const scorers = computeTopScorers(standings);
+    if (scorers.length === 0) {
+      els.scorersBanner.hidden = true;
+      els.scorersBanner.innerHTML = "";
+      return;
+    }
+
+    const leader = scorers[0];
+    const runners = scorers.slice(1, 3);
+    const goalWord = (n) => (n === 1 ? "gol" : "gols");
+
+    const runnersHtml = runners
+      .map(
+        (item, idx) => `
+          <div class="scorer-runner">
+            <span class="scorer-runner-rank">${idx + 2}º</span>
+            ${renderTeamBadge(item.team, true)}
+            <div class="scorer-runner-info">
+              <span class="scorer-runner-name">${escapeHtml(item.name)}</span>
+              <span class="scorer-runner-team">${escapeHtml(item.team?.nome || "")}</span>
+            </div>
+            <span class="scorer-runner-goals">${item.goals} ${goalWord(item.goals)}</span>
+          </div>
+        `
+      )
+      .join("");
+
+    els.scorersBanner.hidden = false;
+    els.scorersBanner.innerHTML = `
+      <div class="scorer-leader">
+        <span class="scorer-kicker">Artilharia</span>
+        <h3 class="scorer-leader-name">${escapeHtml(leader.name)}</h3>
+        <div class="scorer-leader-meta">
+          ${renderTeamBadge(leader.team, true)}
+          <span class="scorer-leader-team">${escapeHtml(leader.team?.nome || "")}</span>
+          <span class="scorer-leader-goals"><strong>${leader.goals}</strong> ${goalWord(leader.goals)}</span>
+        </div>
+      </div>
+      ${runners.length > 0 ? `<div class="scorer-runners">${runnersHtml}</div>` : ""}
+    `;
+  }
+
   function renderAll() {
     const standings = computeStandings();
     const bracket = computeBracket(standings);
 
     renderSpotlight(standings, bracket);
     renderStandings(standings, bracket);
+    renderScorersBanner(standings);
     renderTeamFilterPill();
     renderRoundTabs();
     renderRounds();
