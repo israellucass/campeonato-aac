@@ -1451,6 +1451,50 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
+.match-duration.is-finished {
+  color: var(--aac-blue-bright);
+  font-weight: 700;
+}
+
+.inline-red-card {
+  display: inline-block;
+  width: 7px;
+  height: 10px;
+  border-radius: 1.5px;
+  background-color: #ef4444;
+  flex-shrink: 0;
+}
+
+.event-icon {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  vertical-align: -2px;
+  color: var(--text-secondary);
+}
+
+.scorer-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.roster-captain-right,
+.roster-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.roster-suspended-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fca5a5;
+}
+
 .match-content-col {
   min-width: 0;
   display: flex;
@@ -1488,6 +1532,21 @@ img {
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.goals-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  color: var(--text-muted);
+}
+
+.goal-ball-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .match-reds {

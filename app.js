@@ -4,6 +4,10 @@
   const STORAGE_KEY = "campeonato_aac_state_v1";
   const IS_ADMIN = new URLSearchParams(window.location.search).get("admin") === "1";
 
+  const ICON_GOAL = `<svg class="event-icon event-icon-goal" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><title>Gol</title><path d="m9.5 5.83-2.76 1v3.02l2.08.81 2.07-2.29z"></path><path d="M7 0C3.14 0 0 3.14 0 7s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7m0 12.26c-.97 0-1.88-.27-2.66-.73l.25-1.38-1.55-1.73-.94.48A5.2 5.2 0 0 1 1.74 7v-.17l2.01-.72.66-2.48-.92-.55a5.24 5.24 0 0 1 3.5-1.35c.1 0 .19 0 .29.01l-.29 1.07 2.72 1.15.88-.81c1.02.96 1.67 2.32 1.67 3.83 0 2.9-2.36 5.27-5.26 5.27z"></path></svg>`;
+
+  const ICON_PENALTY = `<svg class="event-icon event-icon-penalty" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><title>Pênalti convertido</title><path d="m8.78 8.43-1.88.68v2.06l1.41.55 1.42-1.56z"></path><path d="M7.07 4.45c-2.63 0-4.77 2.14-4.77 4.77s2.14 4.77 4.77 4.77 4.77-2.14 4.77-4.77S9.7 4.45 7.07 4.45m0 8.37c-.66 0-1.28-.18-1.82-.5l.17-.94-1.06-1.18-.64.33c-.16-.4-.24-.84-.24-1.29v-.12l1.37-.49.45-1.69-.63-.37c.64-.57 1.47-.92 2.39-.92h.2l-.2.73 1.86.78.6-.55c.7.66 1.14 1.58 1.14 2.62 0 1.98-1.61 3.59-3.59 3.59"></path><path d="M14 6.75h-1.5V1.5h-11v5.25H0V0h14z"></path></svg>`;
+
   const FINAL_DATE_OPTIONS = {
     "a-definir": "18/12 (sexta) ou 19/12 (sábado)",
     sexta: "18/12, sexta-feira",
@@ -613,7 +617,13 @@
               ? `
                 <div class="match-scorers">
                   <span class="scorers-side home">${escapeHtml(scorersCasa.join(", "))}</span>
-                  <span class="scorers-label">Gols</span>
+                  <span class="scorers-label goals-label" aria-label="Gols" title="Gols">
+                    <svg class="goal-ball-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                      <polygon points="12,7.2 16.5,10.5 14.8,15.8 9.2,15.8 7.5,10.5" fill="currentColor" />
+                      <path d="M12 2.5V7.2M21 9.1L16.5 10.5M17.6 19.7L14.8 15.8M6.4 19.7L9.2 15.8M3 9.1L7.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </span>
                   <span class="scorers-side away">${escapeHtml(scorersFora.join(", "))}</span>
                 </div>
               `
@@ -899,9 +909,35 @@
     `;
   }
 
+  function computeSuspendedPlayers() {
+    const suspended = new Map();
+    const rodadas = appState.data.rodadas;
+    const nextRound = rodadas.find((r) => r.jogos.some((j) => !isMatchPlayed(j)));
+    if (!nextRound) return suspended;
+
+    // Suspenso na próxima rodada quem levou vermelho na rodada imediatamente anterior (Art. 9º)
+    const prevRound = rodadas.find((r) => r.numero === nextRound.numero - 1);
+    if (!prevRound) return suspended;
+
+    for (const jogo of prevRound.jogos) {
+      if (Array.isArray(jogo.vermelhosCasa)) {
+        for (const p of jogo.vermelhosCasa) {
+          suspended.set(`${jogo.casa}|${p.trim().toLowerCase()}`, nextRound.numero);
+        }
+      }
+      if (Array.isArray(jogo.vermelhosFora)) {
+        for (const p of jogo.vermelhosFora) {
+          suspended.set(`${jogo.fora}|${p.trim().toLowerCase()}`, nextRound.numero);
+        }
+      }
+    }
+    return suspended;
+  }
+
   function renderRosters() {
     if (!els.rostersGrid) return;
     const teams = appState.data.times;
+    const suspendedMap = computeSuspendedPlayers();
     const totalPlayers = teams.reduce(
       (acc, t) => acc + (t.cabecaDeChave ? 1 : 0) + (Array.isArray(t.elenco) ? t.elenco.length : 0),
       0
@@ -916,14 +952,27 @@
         const players = Array.isArray(team.elenco) ? team.elenco : [];
         const count = (team.cabecaDeChave ? 1 : 0) + players.length;
 
+        const captainSuspRound = team.cabecaDeChave
+          ? suspendedMap.get(`${team.id}|${team.cabecaDeChave.trim().toLowerCase()}`)
+          : null;
+
         const playersHtml = players
           .map((rawName) => {
             const isFixo = /\(fixo\)/i.test(rawName);
             const cleanName = rawName.replace(/\s*\(fixo\)\s*/i, "").trim();
+            const suspRound = suspendedMap.get(`${team.id}|${cleanName.toLowerCase()}`);
+            const roleTags = [
+              isFixo ? '<span class="roster-role-note">Fixo</span>' : "",
+              suspRound
+                ? `<span class="roster-suspended-note" title="Suspenso na Rodada ${suspRound} (Art. 9º)"><i class="red-card-chip" aria-hidden="true"></i>Suspenso R${suspRound}</span>`
+                : ""
+            ]
+              .filter(Boolean)
+              .join("");
             return `
               <li class="roster-player ${isFixo ? "is-fixo" : ""}">
                 <span>${escapeHtml(cleanName)}</span>
-                ${isFixo ? '<span class="roster-role-note">Fixo</span>' : ""}
+                ${roleTags ? `<span class="roster-tags">${roleTags}</span>` : ""}
               </li>
             `;
           })
@@ -943,7 +992,14 @@
                 ? `
                   <div class="roster-captain">
                     <span class="roster-captain-label">Cabeça de chave</span>
-                    <span class="roster-captain-name">${escapeHtml(team.cabecaDeChave)}</span>
+                    <span class="roster-captain-right">
+                      <span class="roster-captain-name">${escapeHtml(team.cabecaDeChave)}</span>
+                      ${
+                        captainSuspRound
+                          ? `<span class="roster-suspended-note" title="Suspenso na Rodada ${captainSuspRound} (Art. 9º)"><i class="red-card-chip" aria-hidden="true"></i>Suspenso R${captainSuspRound}</span>`
+                          : ""
+                      }
+                    </span>
                   </div>
                 `
                 : ""
