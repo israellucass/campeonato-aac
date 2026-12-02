@@ -600,22 +600,38 @@
                 </div>
               `;
 
+            const scorersCasa = Array.isArray(jogo.artilheirosCasa) ? jogo.artilheirosCasa : [];
+            const scorersFora = Array.isArray(jogo.artilheirosFora) ? jogo.artilheirosFora : [];
+            const hasScorers = scorersCasa.length > 0 || scorersFora.length > 0;
+            const scorersHtml = hasScorers
+              ? `
+                <div class="match-scorers">
+                  <span class="scorers-side home">${escapeHtml(scorersCasa.join(", "))}</span>
+                  <span class="scorers-label">Gols</span>
+                  <span class="scorers-side away">${escapeHtml(scorersFora.join(", "))}</span>
+                </div>
+              `
+              : "";
+
             return `
               <div class="match-row ${isHighlighted ? "is-highlighted" : ""}">
                 <div class="match-time-col">
                   <span class="match-time">${escapeHtml(jogo.horario)}</span>
                   <span class="match-duration">2x15'</span>
                 </div>
-                <div class="match-main">
-                  <div class="match-side home ${homeClass}">
-                    <span class="match-team-name" title="${escapeHtml(home.nome)}">${escapeHtml(home.nome)}</span>
-                    ${renderTeamBadge(home, true)}
+                <div class="match-content-col">
+                  <div class="match-main">
+                    <div class="match-side home ${homeClass}">
+                      <span class="match-team-name" title="${escapeHtml(home.nome)}">${escapeHtml(home.nome)}</span>
+                      ${renderTeamBadge(home, true)}
+                    </div>
+                    ${centerHtml}
+                    <div class="match-side away ${awayClass}">
+                      ${renderTeamBadge(away, true)}
+                      <span class="match-team-name" title="${escapeHtml(away.nome)}">${escapeHtml(away.nome)}</span>
+                    </div>
                   </div>
-                  ${centerHtml}
-                  <div class="match-side away ${awayClass}">
-                    ${renderTeamBadge(away, true)}
-                    <span class="match-team-name" title="${escapeHtml(away.nome)}">${escapeHtml(away.nome)}</span>
-                  </div>
+                  ${scorersHtml}
                 </div>
               </div>
             `;
