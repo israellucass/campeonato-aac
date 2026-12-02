@@ -997,15 +997,38 @@
     });
   }
 
+  function selectFairTopScorers(scorers, maxCount = 3) {
+    const selected = [];
+    let i = 0;
+    while (i < scorers.length) {
+      const goals = scorers[i].goals;
+      let j = i;
+      while (j < scorers.length && scorers[j].goals === goals) j += 1;
+      const groupSize = j - i;
+      if (selected.length + groupSize <= maxCount) {
+        selected.push(...scorers.slice(i, j));
+      } else {
+        break;
+      }
+      i = j;
+    }
+    // Se até o 1º lugar tiver mais de 3 empatados, exibe o 1º para não ficar vazio
+    if (selected.length === 0 && scorers.length > 0) {
+      selected.push(scorers[0]);
+    }
+    return selected;
+  }
+
   function renderScorersBanner(standings) {
     if (!els.scorersBanner) return;
-    const scorers = computeTopScorers(standings);
-    if (scorers.length === 0) {
+    const allScorers = computeTopScorers(standings);
+    if (allScorers.length === 0) {
       els.scorersBanner.hidden = true;
       els.scorersBanner.innerHTML = "";
       return;
     }
 
+    const scorers = selectFairTopScorers(allScorers, 3);
     const leader = scorers[0];
     const runners = scorers.slice(1, 3);
     const goalWord = (n) => (n === 1 ? "gol" : "gols");
@@ -1027,6 +1050,7 @@
       .join("");
 
     els.scorersBanner.hidden = false;
+    els.scorersBanner.classList.toggle("is-single", runners.length === 0);
     els.scorersBanner.innerHTML = `
       <div class="scorer-leader">
         <span class="scorer-kicker">Artilharia</span>
