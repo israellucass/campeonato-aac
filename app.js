@@ -610,21 +610,26 @@
                 </div>
               `;
 
+            const formatScorerList = (list) =>
+              list
+                .map((entry) => {
+                  const isPen = /\(p(en\.?)?\)/i.test(entry);
+                  const clean = escapeHtml(entry.replace(/\s*\(p(en\.?)?\)\s*/gi, "").trim());
+                  return isPen
+                    ? `<span class="scorer-entry">${clean} ${ICON_PENALTY}</span>`
+                    : `<span class="scorer-entry">${clean}</span>`;
+                })
+                .join(", ");
+
             const scorersCasa = Array.isArray(jogo.artilheirosCasa) ? jogo.artilheirosCasa : [];
             const scorersFora = Array.isArray(jogo.artilheirosFora) ? jogo.artilheirosFora : [];
             const hasScorers = scorersCasa.length > 0 || scorersFora.length > 0;
             const scorersHtml = hasScorers
               ? `
                 <div class="match-scorers">
-                  <span class="scorers-side home">${escapeHtml(scorersCasa.join(", "))}</span>
-                  <span class="scorers-label goals-label" aria-label="Gols" title="Gols">
-                    <svg class="goal-ball-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-                      <polygon points="12,7.2 16.5,10.5 14.8,15.8 9.2,15.8 7.5,10.5" fill="currentColor" />
-                      <path d="M12 2.5V7.2M21 9.1L16.5 10.5M17.6 19.7L14.8 15.8M6.4 19.7L9.2 15.8M3 9.1L7.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                    </svg>
-                  </span>
-                  <span class="scorers-side away">${escapeHtml(scorersFora.join(", "))}</span>
+                  <span class="scorers-side home">${formatScorerList(scorersCasa)}</span>
+                  <span class="scorers-label goals-label" aria-label="Gols" title="Gols">${ICON_GOAL}</span>
+                  <span class="scorers-side away">${formatScorerList(scorersFora)}</span>
                 </div>
               `
               : "";
@@ -642,15 +647,23 @@
               `
               : "";
 
+            const homeRedInline = redsCasa.length > 0
+              ? `<i class="inline-red-card" title="Expulsão: ${escapeHtml(redsCasa.join(", "))}" aria-label="Cartão vermelho"></i>`
+              : "";
+            const awayRedInline = redsFora.length > 0
+              ? `<i class="inline-red-card" title="Expulsão: ${escapeHtml(redsFora.join(", "))}" aria-label="Cartão vermelho"></i>`
+              : "";
+
             return `
               <div class="match-row ${isHighlighted ? "is-highlighted" : ""}">
                 <div class="match-time-col">
                   <span class="match-time">${escapeHtml(jogo.horario)}</span>
-                  <span class="match-duration">2x15'</span>
+                  <span class="match-duration ${played ? "is-finished" : ""}">${played ? "Enc." : "2x15'"}</span>
                 </div>
                 <div class="match-content-col">
                   <div class="match-main">
                     <div class="match-side home ${homeClass}">
+                      ${homeRedInline}
                       <span class="match-team-name" title="${escapeHtml(home.nome)}">${escapeHtml(home.nome)}</span>
                       ${renderTeamBadge(home, true)}
                     </div>
@@ -658,6 +671,7 @@
                     <div class="match-side away ${awayClass}">
                       ${renderTeamBadge(away, true)}
                       <span class="match-team-name" title="${escapeHtml(away.nome)}">${escapeHtml(away.nome)}</span>
+                      ${awayRedInline}
                     </div>
                   </div>
                   ${scorersHtml}
