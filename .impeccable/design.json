@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T15:32:00-03:00",
+  "title": "Design System: Campeonato AAC — Associação Alto do Calhau",
+  "extensions": {
+    "colorMeta": {
+      "azul-royal": {
+        "role": "primary",
+        "displayName": "Azul Royal",
+        "canonical": "#165ce0",
+        "tonalRamp": ["#061638", "#0b2866", "#113d99", "#165ce0", "#3b7df0", "#6ba0f7", "#a5c6fb", "#dce9fe"]
+      },
+      "azul-refletor": {
+        "role": "primary",
+        "displayName": "Azul Refletor",
+        "canonical": "#4f94ff",
+        "tonalRamp": ["#0a1e42", "#143875", "#1f54ad", "#3273e0", "#4f94ff", "#7cb2ff", "#b0d1ff", "#e2eeff"]
+      },
+      "verde-gramado": {
+        "role": "secondary",
+        "displayName": "Verde Gramado",
+        "canonical": "#19a957",
+        "tonalRamp": ["#062815", "#0c4725", "#126d39", "#19a957", "#34c472", "#66d896", "#a3e8c0", "#ddf7e8"]
+      },
+      "verde-ativo": {
+        "role": "secondary",
+        "displayName": "Verde Ativo",
+        "canonical": "#34d378",
+        "tonalRamp": ["#072916", "#0e4d29", "#167540", "#21a35b", "#34d378", "#6be09d", "#a8eec6", "#e0f9eb"]
+      },
+      "verde-teal": {
+        "role": "secondary",
+        "displayName": "Verde Teal",
+        "canonical": "#0097a7",
+        "tonalRamp": ["#00262b", "#00444d", "#006975", "#0097a7", "#26b3c2", "#5ecbd6", "#9fe0e7", "#dcf4f7"]
+      },
+      "laranja-fogo": {
+        "role": "tertiary",
+        "displayName": "Laranja Fogo",
+        "canonical": "#f05a1f",
+        "tonalRamp": ["#381205", "#69220a", "#a33712", "#f05a1f", "#f57c4c", "#f8a381", "#fbcbb8", "#feece5"]
+      },
+      "laranja-brasa": {
+        "role": "tertiary",
+        "displayName": "Laranja Brasa",
+        "canonical": "#ff7b45",
+        "tonalRamp": ["#3d1808", "#702d10", "#ad461a", "#e66029", "#ff7b45", "#ff9e75", "#ffc4ab", "#ffe9e0"]
+      },
+      "estrela-dourada": {
+        "role": "tertiary",
+        "displayName": "Estrela Dourada",
+        "canonical": "#f5c518",
+        "tonalRamp": ["#382c03", "#6b5406", "#a6830c", "#dbb012", "#f5c518", "#f8d452", "#fbe492", "#fef5d4"]
+      },
+      "vermelho-cartao": {
+        "role": "tertiary",
+        "displayName": "Vermelho Cartão",
+        "canonical": "#f87171",
+        "tonalRamp": ["#3b0e0e", "#6e1b1b", "#a82b2b", "#db4444", "#f87171", "#fa9999", "#fcc2c2", "#fee8e8"]
+      },
+      "noite-estadio": {
+        "role": "neutral",
+        "displayName": "Noite de Estádio",
+        "canonical": "#060e1b",
+        "tonalRamp": ["#03070e", "#060e1b", "#0b1629", "#10203b", "#15294a", "#26406b", "#4f6a96", "#b4c3dc"]
+      },
+      "superficie-base": {
+        "role": "neutral",
+        "displayName": "Superfície Base",
+        "canonical": "#0b1629",
+        "tonalRamp": ["#060e1b", "#0b1629", "#10203b", "#15294a", "#1f3761", "#385482", "#6d86ad", "#cfd9eb"]
+      },
+      "superficie-elevada": {
+        "role": "neutral",
+        "displayName": "Superfície Elevada",
+        "canonical": "#10203b",
+        "tonalRamp": ["#060e1b", "#0b1629", "#10203b", "#15294a", "#213c69", "#3c5a8c", "#748eb8", "#d4deee"]
+      },
+      "superficie-ativa": {
+        "role": "neutral",
+        "displayName": "Superfície Ativa",
+        "canonical": "#15294a",
+        "tonalRamp": ["#081224", "#0e1d36", "#15294a", "#1e3966", "#2c508a", "#4e70a8", "#88a2cc", "#dbe4f3"]
+      },
+      "texto-principal": {
+        "role": "neutral",
+        "displayName": "Texto Principal",
+        "canonical": "#f4f7fc",
+        "tonalRamp": ["#152136", "#2b3c59", "#4b6082", "#7489ab", "#a1b3cf", "#cad6e8", "#e5ecf7", "#f4f7fc"]
+      },
+      "texto-secundario": {
+        "role": "neutral",
+        "displayName": "Texto Secundário",
+        "canonical": "#b4c3dc",
+        "tonalRamp": ["#141f33", "#263754", "#3d5378", "#5c749c", "#8496b5", "#b4c3dc", "#d6e0f0", "#eef3fa"]
+      },
+      "texto-discreto": {
+        "role": "neutral",
+        "displayName": "Texto Discreto",
+        "canonical": "#8496b5",
+        "tonalRamp": ["#131c2b", "#24324a", "#3a4d6e", "#586d91", "#8496b5", "#a8b7cf", "#ced8e8", "#edf1f7"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título principal do hero (Campeonato Alto do Calhau)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Cabeçalhos das seções principais da página."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Marca na barra superior e título da faixa de rodada."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Corpo de texto, nomes de equipes e artigos do regulamento."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Abas de rodada, cabeçalhos de tabela, metadados e legendas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "surface-ambient",
+        "value": "0 1px 1px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(2, 7, 16, 0.44)",
+        "purpose": "Elevação ambiental contida para superfícies primárias de dados."
+      },
+      {
+        "name": "mascot-drop",
+        "value": "drop-shadow(0 20px 32px rgba(0, 0, 0, 0.58))",
+        "purpose": "Destaque de silhueta exclusivo para o mascote no hero."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Curva padrão para transições de cor, estado e entrada do hero."
+      }
+    ],
+    "breakpoints": [
+      { "name": "tablet-lg", "value": "1080px" },
+      { "name": "tablet", "value": "820px" },
+      { "name": "mobile", "value": "580px" },
+      { "name": "mobile-xs", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal de alto contraste no hero e no modal de exportação.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Acompanhar rodadas</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 22px; border: none; border-radius: var(--radius-sm, 8px); background: var(--aac-blue, #165ce0); color: #ffffff; font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-primary:hover { background: var(--aac-blue-bright, #4f94ff); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--aac-gold, #f5c518); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Action Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ação secundária discreta usada no regulamento e no Modo Organizador.",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">Expandir todos os capítulos</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.09)); border-radius: var(--radius-sm, 8px); background: var(--bg-surface-2, #10203b); color: var(--text-secondary, #b4c3dc); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.8125rem; font-weight: 700; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-ghost:hover { background: var(--bg-surface-3, #15294a); color: #ffffff; } .ds-btn-ghost:active { transform: scale(0.97); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--aac-gold, #f5c518); outline-offset: 2px; }"
+    },
+    {
+      "name": "Round Segmented Tabs",
+      "kind": "nav",
+      "refersTo": "round-tab-active",
+      "description": "Controle segmentado de rodadas com indicador verde exclusivo para a rodada atual.",
+      "html": "<div class=\"ds-round-tabs\" role=\"tablist\"><button type=\"button\" class=\"ds-round-tab\" role=\"tab\" aria-selected=\"false\">Todas</button><button type=\"button\" class=\"ds-round-tab\" role=\"tab\" aria-selected=\"false\">R1 (01/12)</button><button type=\"button\" class=\"ds-round-tab\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-round-dot\"></span>R2 (03/12)</button></div>",
+      "css": ".ds-round-tabs { display: inline-flex; gap: 2px; padding: 4px; background: var(--bg-surface, #0b1629); border: 1px solid var(--border-subtle, rgba(255,255,255,0.09)); border-radius: var(--radius-md, 12px); } .ds-round-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border: none; border-radius: var(--radius-sm, 8px); background: transparent; color: var(--text-secondary, #b4c3dc); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-round-tab:hover { color: #ffffff; background: rgba(255,255,255,0.05); } .ds-round-tab[aria-selected=\"true\"] { background: var(--aac-blue, #165ce0); color: #ffffff; } .ds-round-tab:focus-visible { outline: 2px solid var(--aac-gold, #f5c518); outline-offset: 2px; } .ds-round-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aac-green-bright, #34d378); } .ds-round-tab[aria-selected=\"true\"] .ds-round-dot { background: var(--aac-gold, #f5c518); }"
+    },
+    {
+      "name": "Score Input Field",
+      "kind": "input",
+      "refersTo": "score-input",
+      "description": "Campo numérico compacto para edição de gols no Modo Organizador.",
+      "html": "<input type=\"number\" class=\"ds-score-input\" min=\"0\" max=\"99\" value=\"2\" aria-label=\"Gols da equipe\" />",
+      "css": ".ds-score-input { width: 44px; height: 36px; text-align: center; border-radius: var(--radius-sm, 8px); border: 1px solid var(--border-strong, rgba(255,255,255,0.18)); background: var(--bg-surface-2, #10203b); color: var(--text-primary, #f4f7fc); caret-color: var(--aac-gold, #f5c518); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.9375rem; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-score-input:focus-visible { outline: 2px solid var(--aac-gold, #f5c518); outline-offset: 2px; border-color: var(--aac-gold, #f5c518); }"
+    },
+    {
+      "name": "Surface Container Card",
+      "kind": "card",
+      "refersTo": "surface-card",
+      "description": "Superfície principal para tabela de classificação, lista de rodadas e regulamento.",
+      "html": "<div class=\"ds-surface-card\"><div class=\"ds-surface-title\">Classificação</div><div class=\"ds-surface-sub\">Quatro primeiros avançam às semifinais</div></div>",
+      "css": ".ds-surface-card { padding: 18px 20px; background: var(--bg-surface, #0b1629); border: 1px solid var(--border-subtle, rgba(255,255,255,0.09)); border-radius: var(--radius-lg, 16px); box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 10px 28px rgba(2,7,16,0.44); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); } .ds-surface-title { font-family: var(--font-display, 'DM Sans', sans-serif); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary, #f4f7fc); } .ds-surface-sub { margin-top: 4px; font-size: 0.8125rem; color: var(--text-secondary, #b4c3dc); }"
+    },
+    {
+      "name": "Club Stripe Header Accent",
+      "kind": "custom",
+      "refersTo": "surface-card",
+      "description": "Faixa oficial de 6 cores da AAC que encima a barra de navegação.",
+      "html": "<div class=\"ds-club-stripe\" aria-hidden=\"true\"><span style=\"background:#0097a7\"></span><span style=\"background:#149b57\"></span><span style=\"background:#39b54a\"></span><span style=\"background:#0e4eb5\"></span><span style=\"background:#f26522\"></span><span style=\"background:#df3b1a\"></span></div>",
+      "css": ".ds-club-stripe { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; height: 4px; border-radius: 2px; overflow: hidden; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Noite de Estádio",
+    "overview": "O sistema visual do Campeonato AAC traduz o ambiente de um placar noturno de Fut 7 sob refletores: contraste alto, leitura imediata no celular e energia esportiva ancorada diretamente nas cores do escudo do mascote oficial da Associação Alto do Calhau. A densidade é disciplinada para consulta rápida antes e durante as noites de jogo — tabela, horários, placares, artilharia e mata-mata aparecem sem ruído decorativo.\n\nA interface trabalha com camadas tonais escuras escalonadas, bordas finas e elevação sutil, deixando que o azul royal, o verde ativo, o dourado da liderança e as cores individuais de cada equipe cumpram papel estritamente funcional. A sensação dos componentes é precisa e confiante: controles diretos, numerais tabulares nítidos e resposta física imediata ao toque.",
+    "keyCharacteristics": [
+      "Fundo noturno profundo em camadas tonais (noite-estadio → superficie-base → superficie-elevada → superficie-ativa).",
+      "Paleta cromática derivada integralmente do mascote oficial da AAC (assets/mascote.png), reforçada pela faixa oficial de 6 cores no topo.",
+      "Escala tipográfica enxuta abaixo do hero (3 degraus) com numerais tabulares (tabular-nums) em todos os placares, datas e estatísticas.",
+      "Controles táteis e confiantes, com foco visível em dourado e alvos de toque de no mínimo 40–44px no mobile."
+    ],
+    "rules": [
+      {
+        "name": "The Functional Accent Rule",
+        "body": "Cores saturadas (dourado, verde ativo, vermelho cartão e azul royal) nunca são usadas como decoração genérica: cada matiz comunica um estado esportivo ou interativo específico (líder, G4/rodada ativa, expulsão/suspensão ou seleção).",
+        "section": "colors"
+      },
+      {
+        "name": "The Mascot-Rooted Palette Rule",
+        "body": "Toda cor de marca deriva do escudo oficial da AAC; novas superfícies não introduzem matizes fora desse conjunto sem justificativa funcional (como a cor própria de uma equipe inscrita).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Todo dado numérico — pontos, jogos, saldo de gols, placares, datas de rodada e horários — usa obrigatoriamente font-variant-numeric: tabular-nums para manter alinhamento vertical exato.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three-Step Discipline Rule",
+        "body": "Abaixo do hero, a página opera em três degraus tipográficos (1.75rem, 0.9375rem, 0.8125rem) sem inventar tamanhos intermediários avulsos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal-First Depth Rule",
+        "body": "Separe hierarquias primeiro com degraus de superfície e borda de 1px; reserve sombras apenas para contêineres estruturais de primeiro nível e nunca empilhe cartões com sombra dentro de cartões com sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar font-variant-numeric: tabular-nums em toda tabela, placar, horário e data de rodada.",
+      "Do respeitar a faixa oficial de 6 cores no topo e manter o mascote (assets/mascote.png) com proporção explícita onde aparecer.",
+      "Do garantir alvos de toque de 40–44px e scroll-margin-top compatível com a barra fixa em todas as âncoras no mobile.",
+      "Do manter o texto integral do regulamento (Capítulos I a VI) e a terminologia real do campeonato em pt-BR."
+    ],
+    "donts": [
+      "Don't usar o ponto verde de status em rodadas já encerradas — ele sinaliza exclusivamente a rodada atual/ativa.",
+      "Don't criar regras globais em img que sobrescrevam largura ou sombra de ícones/logos menores (como o mascote do rodapé).",
+      "Don't empilhar cartões com sombra dentro de cartões ou introduzir gradientes decorativos fora da paleta do escudo oficial.",
+      "Don't truncar nomes de times com reticências no mobile quando houver espaço para quebra limpa em duas linhas."
+    ]
+  }
+}

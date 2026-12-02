@@ -72,10 +72,20 @@
     }
   }
 
+  function getDefaultRound(data) {
+    if (!data || !Array.isArray(data.rodadas)) return "all";
+    const nextRound = data.rodadas.find(
+      (r) => !r.jogos.every((j) => Number.isInteger(j.golsCasa) && Number.isInteger(j.golsFora))
+    );
+    return nextRound ? nextRound.numero : "all";
+  }
+
+  const initialData = loadInitialState();
+
   const appState = {
-    data: loadInitialState(),
+    data: initialData,
     editMode: false,
-    selectedRound: "all",
+    selectedRound: getDefaultRound(initialData),
     selectedTeamId: null,
     todayIso: getLocalIsoDate()
   };
@@ -114,11 +124,22 @@
     return map;
   }
 
+  const TEAM_SHIELD_ICONS = {
+    maconhistas: `<svg class="team-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c-1 2.7-1.5 5.6-1.5 8.6-1.6-2.2-3.5-4-5.9-5.3.5 2.6 1.6 4.9 3.3 6.8-2.2-.6-4.5-.6-6.6.1 1.8 1.4 4 2.3 6.3 2.6-1.4.7-2.6 1.8-3.4 3.1 1.8-.1 3.5-.6 5-1.6.5-.3 1-.7 1.4-1.1v5c0 .5.4 1 .9 1h1c.5 0 .9-.5.9-1v-5c.4.4.9.8 1.4 1.1 1.5 1 3.2 1.5 5 1.6-.8-1.3-2-2.4-3.4-3.1 2.3-.3 4.5-1.2 6.3-2.6-2.1-.7-4.4-.7-6.6-.1 1.7-1.9 2.8-4.2 3.3-6.8-2.4 1.3-4.3 3.1-5.9 5.3 0-3-.5-5.9-1.5-8.6Z"/></svg>`,
+    tadalados: `<svg class="team-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M7.5 6.8h3.8v10.4H7.5a5.2 5.2 0 0 1 0-10.4Zm5.2 0h3.8a5.2 5.2 0 0 1 0 10.4h-3.8V6.8Z"/></g></svg>`,
+    alcoolatras: `<svg class="team-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 3.4a2.8 2.8 0 0 0-2.7 2.8c0 .4.1.9.3 1.2h-.3a1.1 1.1 0 0 0-1.1 1.1v10.2A2.7 2.7 0 0 0 6.1 21.4h7.6a2.7 2.7 0 0 0 2.7-2.7v-1.5h1.6a2.8 2.8 0 0 0 2.8-2.8v-3.2a2.8 2.8 0 0 0-2.8-2.8h-1.6V7.5a2.6 2.6 0 0 0-1.8-2.5 2.9 2.9 0 0 0-5.3-.5 2.7 2.7 0 0 0-2.1-1.1Zm9.2 6.8H18c.5 0 .9.4.9.9v3.2c0 .5-.4.9-.9.9h-1.6v-5Zm-9.2.6h1.7v7.5H7.2v-7.5Zm3.8 0h1.7v7.5H11v-7.5Z"/></svg>`,
+    "cachorro-preta": `<svg class="team-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 7.1 18.2 6.4 16.8 4a1 1 0 0 0-1.8.4l-.3 2.4-6.2 1.3-2.9-2.1a.9.9 0 0 0-1.3 1l1.3 3.1-.7 1.9a3.3 3.3 0 0 0-.2 1.2v6.4a1.1 1.1 0 0 0 2.2 0v-3.8l2.3-.7v4.5a1.1 1.1 0 0 0 2.2 0v-4.7l4.2-.5v5.2a1.1 1.1 0 0 0 2.2 0v-6.9l2.3-.8a1.6 1.6 0 0 0 1.1-1.5V8.5a1.4 1.4 0 0 0-.6-1.4Z"/></svg>`,
+    "os-nao-transa": `<svg class="team-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c-1.1 0-1.9.8-1.9 1.8v.4a5.7 5.7 0 0 0-3.9 5.4v8.2h11.6V9.4A5.7 5.7 0 0 0 13.9 4v-.4c0-1-.8-1.8-1.9-1.8Zm-6.6 17a1.7 1.7 0 0 0 0 3.4h13.2a1.7 1.7 0 0 0 0-3.4H5.4Z"/></svg>`,
+    monjauro: `<svg class="team-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18.5 1.8 3.7 3.7"/><path d="m17.3 6.8 3-3"/><path d="M19.5 8.8 8.4 19.9c-1 1-2.6 1-3.6 0l-.7-.7c-1-1-1-2.6 0-3.6L15.2 4.5"/><path d="m8.8 11 4.2 4.2"/><path d="m4.8 19.2-3 3"/><path d="m14.2 3.5 6.3 6.3"/></svg>`
+  };
+
   function renderTeamBadge(team, small = false) {
     if (!team) {
       return `<span class="team-badge ${small ? "team-badge-sm" : ""}" style="--team-color:#334155;--team-color-dark:#1e293b" aria-hidden="true">?</span>`;
     }
-    return `<span class="team-badge ${small ? "team-badge-sm" : ""}" style="--team-color:${escapeHtml(team.cor)};--team-color-dark:${escapeHtml(team.corEscura)}" aria-hidden="true">${escapeHtml(team.sigla)}</span>`;
+    const iconSvg = TEAM_SHIELD_ICONS[team.id];
+    const content = iconSvg || escapeHtml(team.sigla);
+    return `<span class="team-badge ${small ? "team-badge-sm" : ""}" style="--team-color:${escapeHtml(team.cor)};--team-color-dark:${escapeHtml(team.corEscura)}" title="${escapeHtml(team.nome)}" aria-hidden="true">${content}</span>`;
   }
 
   function computeStandings() {
@@ -514,12 +535,13 @@
       </button>
     `;
 
+    const currentRound = appState.data.rodadas.find((r) => !r.jogos.every(isMatchPlayed));
     for (const r of appState.data.rodadas) {
       const selected = appState.selectedRound === r.numero;
-      const done = r.jogos.every(isMatchPlayed);
+      const isCurrent = currentRound && currentRound.numero === r.numero;
       html += `
         <button type="button" class="round-tab" role="tab" aria-selected="${selected}" data-round="${r.numero}">
-          ${done ? '<span class="round-tab-dot" aria-hidden="true"></span>' : ""}
+          ${isCurrent ? '<span class="round-tab-dot" aria-hidden="true"></span>' : ""}
           <span>R${r.numero} (${escapeHtml(r.data)})</span>
         </button>
       `;
@@ -663,15 +685,13 @@
                 <div class="match-content-col">
                   <div class="match-main">
                     <div class="match-side home ${homeClass}">
-                      ${homeRedInline}
-                      <span class="match-team-name" title="${escapeHtml(home.nome)}">${escapeHtml(home.nome)}</span>
+                      <span class="match-team-name" title="${escapeHtml(home.nome)}">${homeRedInline}${escapeHtml(home.nome)}</span>
                       ${renderTeamBadge(home, true)}
                     </div>
                     ${centerHtml}
                     <div class="match-side away ${awayClass}">
                       ${renderTeamBadge(away, true)}
-                      <span class="match-team-name" title="${escapeHtml(away.nome)}">${escapeHtml(away.nome)}</span>
-                      ${awayRedInline}
+                      <span class="match-team-name" title="${escapeHtml(away.nome)}">${escapeHtml(away.nome)}${awayRedInline}</span>
                     </div>
                   </div>
                   ${scorersHtml}
