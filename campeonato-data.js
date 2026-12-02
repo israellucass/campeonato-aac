@@ -95,7 +95,9 @@ window.CAMPEONATO_AAC_DATA = {
           golsCasa: 1,
           golsFora: 0,
           artilheirosCasa: ["Gustavo Menezes"],
-          artilheirosFora: []
+          artilheirosFora: [],
+          vermelhosCasa: [],
+          vermelhosFora: ["Barros"]
         },
         {
           id: "r1-j2",
@@ -107,7 +109,16 @@ window.CAMPEONATO_AAC_DATA = {
           artilheirosCasa: ["Weslly"],
           artilheirosFora: ["Cleber"]
         },
-        { id: "r1-j3", horario: "21:00", casa: "os-nao-transa", fora: "monjauro", golsCasa: null, golsFora: null }
+        {
+          id: "r1-j3",
+          horario: "21:00",
+          casa: "os-nao-transa",
+          fora: "monjauro",
+          golsCasa: null,
+          golsFora: null,
+          vermelhosCasa: ["Fred"],
+          vermelhosFora: ["Gabriel"]
+        }
       ]
     },
     {

@@ -1339,6 +1339,25 @@ img {
   letter-spacing: 0.04em;
 }
 
+.match-reds {
+  color: #fca5a5;
+}
+
+.reds-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f87171;
+}
+
+.red-card-chip {
+  display: inline-block;
+  width: 8px;
+  height: 11px;
+  border-radius: 2px;
+  background-color: #ef4444;
+}
+
 .match-side {
   display: flex;
   align-items: center;

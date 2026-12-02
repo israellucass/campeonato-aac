@@ -131,6 +131,7 @@
         gp: 0,
         gc: 0,
         sg: 0,
+        cv: 0,
         forma: []
       });
     }
@@ -141,11 +142,14 @@
 
     for (const rodada of rodadas) {
       for (const jogo of rodada.jogos) {
-        if (!isMatchPlayed(jogo)) continue;
-
         const home = statsMap.get(jogo.casa);
         const away = statsMap.get(jogo.fora);
         if (!home || !away) continue;
+
+        if (Array.isArray(jogo.vermelhosCasa)) home.cv += jogo.vermelhosCasa.length;
+        if (Array.isArray(jogo.vermelhosFora)) away.cv += jogo.vermelhosFora.length;
+
+        if (!isMatchPlayed(jogo)) continue;
 
         totalGroupPlayed += 1;
         totalGroupGoals += jogo.golsCasa + jogo.golsFora;
@@ -211,6 +215,7 @@
       if (b.sg !== a.sg) return b.sg - a.sg;
       if (b.gp !== a.gp) return b.gp - a.gp;
       if (a.gc !== b.gc) return a.gc - b.gc;
+      if (a.cv !== b.cv) return a.cv - b.cv;
       return a.team.nome.localeCompare(b.team.nome, "pt-BR");
     });
 
@@ -613,6 +618,19 @@
               `
               : "";
 
+            const redsCasa = Array.isArray(jogo.vermelhosCasa) ? jogo.vermelhosCasa : [];
+            const redsFora = Array.isArray(jogo.vermelhosFora) ? jogo.vermelhosFora : [];
+            const hasReds = redsCasa.length > 0 || redsFora.length > 0;
+            const redsHtml = hasReds
+              ? `
+                <div class="match-scorers match-reds">
+                  <span class="scorers-side home">${escapeHtml(redsCasa.join(", "))}</span>
+                  <span class="scorers-label reds-label"><i class="red-card-chip" aria-hidden="true"></i>CV</span>
+                  <span class="scorers-side away">${escapeHtml(redsFora.join(", "))}</span>
+                </div>
+              `
+              : "";
+
             return `
               <div class="match-row ${isHighlighted ? "is-highlighted" : ""}">
                 <div class="match-time-col">
@@ -632,6 +650,7 @@
                     </div>
                   </div>
                   ${scorersHtml}
+                  ${redsHtml}
                 </div>
               </div>
             `;
