@@ -625,7 +625,7 @@
               ? `
                 <div class="match-scorers match-reds">
                   <span class="scorers-side home">${escapeHtml(redsCasa.join(", "))}</span>
-                  <span class="scorers-label reds-label"><i class="red-card-chip" aria-hidden="true"></i>CV</span>
+                  <span class="scorers-label reds-label" aria-label="Cartão vermelho" title="Cartão vermelho"><i class="red-card-chip" aria-hidden="true"></i></span>
                   <span class="scorers-side away">${escapeHtml(redsFora.join(", "))}</span>
                 </div>
               `
