@@ -588,10 +588,17 @@ img {
   flex-shrink: 0;
 }
 
-.strip-marquee .strip-match {
+.strip-marquee .strip-match,
+.strip-marquee .strip-match:first-child,
+.strip-marquee .strip-match:last-child {
   flex-shrink: 0;
-  padding: 6px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 28px;
+  border-top: none;
   border-left: 1px solid var(--border-subtle);
+  line-height: 1.2;
 }
 
 .strip-marquee .strip-pairing {
