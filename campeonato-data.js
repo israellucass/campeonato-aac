@@ -114,8 +114,10 @@ window.CAMPEONATO_AAC_DATA = {
           horario: "21:00",
           casa: "os-nao-transa",
           fora: "monjauro",
-          golsCasa: null,
-          golsFora: null,
+          golsCasa: 4,
+          golsFora: 1,
+          artilheirosCasa: ["Raylson (3)", "Dayvidson"],
+          artilheirosFora: ["Gabriel"],
           vermelhosCasa: ["Fred"],
           vermelhosFora: ["Gabriel"]
         }
