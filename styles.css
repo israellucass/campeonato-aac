@@ -2186,12 +2186,19 @@ button {
 .reg-doc-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 16px 20px;
+  gap: 10px 16px;
+  padding: 14px 20px;
   border-bottom: 1px solid var(--border-subtle);
   background-color: rgba(255, 255, 255, 0.02);
+}
+
+.reg-doc-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
 }
 
 .reg-doc-title {
