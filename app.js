@@ -1466,38 +1466,4 @@ window.CAMPEONATO_AAC_DATA = ${JSON.stringify(appState.data, null, 2)};
 
   syncTopbarScroll();
   renderAll();
-
-  // Cursor animado de bola de futebol girando (desativado apenas em telas touch)
-  const soccerCursor = document.getElementById("soccer-cursor");
-  if (soccerCursor && !window.matchMedia("(pointer: coarse)").matches) {
-    document.body.classList.add("has-soccer-cursor");
-    let targetX = -100;
-    let targetY = -100;
-    let rafId = null;
-
-    const updateCursorPosition = () => {
-      soccerCursor.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-      rafId = null;
-    };
-
-    const onMouseMove = (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (!soccerCursor.classList.contains("is-visible")) {
-        soccerCursor.classList.add("is-visible");
-      }
-      const interactive = e.target && e.target.closest && e.target.closest("a, button, [role='button'], summary, select");
-      soccerCursor.classList.toggle("is-interactive", Boolean(interactive));
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateCursorPosition);
-      }
-    };
-
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
-    window.addEventListener("pointermove", onMouseMove, { passive: true });
-
-    document.addEventListener("mouseleave", () => {
-      soccerCursor.classList.remove("is-visible");
-    });
-  }
 })();
