@@ -1674,6 +1674,18 @@ button {
   background-color: #ef4444;
 }
 
+.match-yellows {
+  color: #fde68a;
+}
+
+.yellow-card-chip {
+  display: inline-block;
+  width: 8px;
+  height: 11px;
+  border-radius: 2px;
+  background-color: var(--aac-gold);
+}
+
 .match-side {
   display: flex;
   align-items: center;

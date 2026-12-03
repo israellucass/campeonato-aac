@@ -158,6 +158,7 @@
         gc: 0,
         sg: 0,
         cv: 0,
+        ca: 0,
         forma: []
       });
     }
@@ -174,6 +175,8 @@
 
         if (Array.isArray(jogo.vermelhosCasa)) home.cv += jogo.vermelhosCasa.length;
         if (Array.isArray(jogo.vermelhosFora)) away.cv += jogo.vermelhosFora.length;
+        if (Array.isArray(jogo.amarelosCasa)) home.ca += jogo.amarelosCasa.length;
+        if (Array.isArray(jogo.amarelosFora)) away.ca += jogo.amarelosFora.length;
 
         if (!isMatchPlayed(jogo)) continue;
 
@@ -242,6 +245,7 @@
       if (b.gp !== a.gp) return b.gp - a.gp;
       if (a.gc !== b.gc) return a.gc - b.gc;
       if (a.cv !== b.cv) return a.cv - b.cv;
+      if (a.ca !== b.ca) return a.ca - b.ca;
       return a.team.nome.localeCompare(b.team.nome, "pt-BR");
     });
 
@@ -656,6 +660,19 @@
               `
               : "";
 
+            const yellowsCasa = Array.isArray(jogo.amarelosCasa) ? jogo.amarelosCasa : [];
+            const yellowsFora = Array.isArray(jogo.amarelosFora) ? jogo.amarelosFora : [];
+            const hasYellows = yellowsCasa.length > 0 || yellowsFora.length > 0;
+            const yellowsHtml = hasYellows
+              ? `
+                <div class="match-scorers match-yellows">
+                  <span class="scorers-side home">${escapeHtml(yellowsCasa.join(", "))}</span>
+                  <span class="scorers-label yellows-label" aria-label="Cartão amarelo" title="Cartão amarelo"><i class="yellow-card-chip" aria-hidden="true"></i></span>
+                  <span class="scorers-side away">${escapeHtml(yellowsFora.join(", "))}</span>
+                </div>
+              `
+              : "";
+
             const redsCasa = Array.isArray(jogo.vermelhosCasa) ? jogo.vermelhosCasa : [];
             const redsFora = Array.isArray(jogo.vermelhosFora) ? jogo.vermelhosFora : [];
             const hasReds = redsCasa.length > 0 || redsFora.length > 0;
@@ -695,6 +712,7 @@
                     </div>
                   </div>
                   ${scorersHtml}
+                  ${yellowsHtml}
                   ${redsHtml}
                 </div>
               </div>

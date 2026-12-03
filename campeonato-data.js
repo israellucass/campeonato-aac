@@ -129,7 +129,16 @@ window.CAMPEONATO_AAC_DATA = {
       dataIso: "2026-12-03",
       diaSemana: "Quinta-feira",
       jogos: [
-        { id: "r2-j1", horario: "20:00", casa: "maconhistas", fora: "alcoolatras", golsCasa: null, golsFora: null },
+        {
+          id: "r2-j1",
+          horario: "20:00",
+          casa: "maconhistas",
+          fora: "alcoolatras",
+          golsCasa: 3,
+          golsFora: 1,
+          amarelosCasa: ["Ramon"],
+          amarelosFora: ["Jarbas"]
+        },
         { id: "r2-j2", horario: "20:30", casa: "tadalados", fora: "os-nao-transa", golsCasa: null, golsFora: null },
         { id: "r2-j3", horario: "21:00", casa: "cachorro-preta", fora: "monjauro", golsCasa: null, golsFora: null }
       ]
