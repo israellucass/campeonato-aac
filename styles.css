@@ -7,6 +7,24 @@
    - Estrela Dourada: #F5C518
    ========================================================================== */
 
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 103.5%;
+  ascent-override: 94%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 104%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg-canvas: #060e1b;
   --bg-surface: #0b1629;
@@ -32,8 +50,8 @@
   --aac-gold: #f5c518;
   --aac-red: #f87171;
 
-  --font-display: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, sans-serif;
 
   /* Escala tipográfica disciplinada abaixo do hero (3 degraus) */
   --text-heading: 1.75rem;
@@ -61,6 +79,7 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
   overflow-x: clip;
+  scrollbar-gutter: stable;
   scrollbar-color: rgba(180, 195, 220, 0.26) var(--bg-canvas);
   scrollbar-width: thin;
 }
@@ -256,6 +275,7 @@ button {
 .brand-logo {
   width: 34px;
   height: auto;
+  aspect-ratio: 812 / 913;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
 }
 
@@ -324,10 +344,15 @@ button {
 }
 
 .btn-editor {
+  min-width: 146px;
   padding: 9px 14px 9px 12px;
   background-color: rgba(16, 32, 59, 0.72);
   border-color: var(--border-strong);
   color: var(--text-primary);
+}
+
+#btn-toggle-regulamento {
+  min-width: 204px;
 }
 
 @media (hover: hover) {
@@ -561,6 +586,7 @@ button {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  min-height: 104px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-top-color: rgba(79, 148, 255, 0.34);
@@ -882,6 +908,7 @@ button {
    ========================================================================== */
 .standings-surface {
   overflow: hidden;
+  min-height: 430px;
 }
 
 .table-scroll {
@@ -1339,6 +1366,7 @@ button {
 .round-tabs {
   display: inline-flex;
   width: 100%;
+  min-height: 46px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -1397,6 +1425,7 @@ button {
 }
 
 .rounds-list {
+  min-height: 320px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
