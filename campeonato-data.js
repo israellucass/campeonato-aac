@@ -77,7 +77,7 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#E12D58",
       corEscura: "#6E1329",
       cabecaDeChave: "Gabriel",
-      elenco: ["Laercio (fixo)", "Celsinho", "Pimenta", "Igor", "Thiago Borgneth", "Rodolfo", "Luis Carlos"]
+      elenco: ["Laercio (fixo)", "Celsinho", "Pimenta", "Igor", "Thiago Borgneth", "Rodolfo", "Luis Carlos", "Marcílio", "Dioilson (Cibuca)"]
     }
   ],
   rodadas: [
@@ -150,7 +150,7 @@ window.CAMPEONATO_AAC_DATA = {
           golsCasa: 2,
           golsFora: 1,
           artilheirosCasa: ["Jonas", "Cleo"],
-          artilheirosFora: [],
+          artilheirosFora: ["Marcílio"],
           amarelosCasa: [],
           amarelosFora: ["Marcílio"]
         }
