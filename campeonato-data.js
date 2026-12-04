@@ -139,7 +139,7 @@ window.CAMPEONATO_AAC_DATA = {
           amarelosCasa: ["Ramon"],
           amarelosFora: ["Jarbas"]
         },
-        { id: "r2-j2", horario: "20:30", casa: "tadalados", fora: "os-nao-transa", golsCasa: null, golsFora: null },
+        { id: "r2-j2", horario: "20:30", casa: "tadalados", fora: "os-nao-transa", golsCasa: 2, golsFora: 2 },
         {
           id: "r2-j3",
           horario: "21:00",
