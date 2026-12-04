@@ -136,7 +136,7 @@ window.CAMPEONATO_AAC_DATA = {
           fora: "alcoolatras",
           golsCasa: 3,
           golsFora: 1,
-          artilheirosCasa: ["Kaio", "Garcya", "Gustavo Menezes"],
+          artilheirosCasa: ["Kaio", "Garcia", "Gustavo Menezes"],
           artilheirosFora: [],
           amarelosCasa: ["Ramon"],
           amarelosFora: ["Jarbas"]
