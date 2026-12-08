@@ -191,7 +191,16 @@ window.CAMPEONATO_AAC_DATA = {
           artilheirosCasa: ["Welder (3)", "Pedrinho"],
           artilheirosFora: ["Celsinho (2)"]
         },
-        { id: "r3-j3", horario: "21:00", casa: "alcoolatras", fora: "os-nao-transa", golsCasa: null, golsFora: null }
+        {
+          id: "r3-j3",
+          horario: "21:00",
+          casa: "alcoolatras",
+          fora: "os-nao-transa",
+          golsCasa: 3,
+          golsFora: 0,
+          artilheirosCasa: ["Jarbas (3)"],
+          artilheirosFora: []
+        }
       ]
     },
     {
