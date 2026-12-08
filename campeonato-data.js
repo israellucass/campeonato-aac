@@ -137,11 +137,20 @@ window.CAMPEONATO_AAC_DATA = {
           golsCasa: 3,
           golsFora: 1,
           artilheirosCasa: ["Kaio", "Garcia", "Gustavo Menezes"],
-          artilheirosFora: [],
+          artilheirosFora: ["Mineiro"],
           amarelosCasa: ["Ramon"],
           amarelosFora: ["Jarbas"]
         },
-        { id: "r2-j2", horario: "20:30", casa: "tadalados", fora: "os-nao-transa", golsCasa: 2, golsFora: 2 },
+        {
+          id: "r2-j2",
+          horario: "20:30",
+          casa: "tadalados",
+          fora: "os-nao-transa",
+          golsCasa: 2,
+          golsFora: 2,
+          artilheirosCasa: ["Welder (2)"],
+          artilheirosFora: ["Dayvidson (2)"]
+        },
         {
           id: "r2-j3",
           horario: "21:00",
