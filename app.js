@@ -1064,11 +1064,15 @@
   }
 
   function parseScorerEntry(entry) {
-    const match = String(entry).trim().match(/^(.*?)\s*\((\d+)\)$/);
+    const str = String(entry).trim();
+    if (/\((gc|contra)\)/i.test(str)) {
+      return { name: str, goals: 0 };
+    }
+    const match = str.match(/^(.*?)\s*\((\d+)\)$/);
     if (match) {
       return { name: match[1].trim(), goals: Number.parseInt(match[2], 10) };
     }
-    return { name: String(entry).trim(), goals: 1 };
+    return { name: str, goals: 1 };
   }
 
   function computeTopScorers(standings) {

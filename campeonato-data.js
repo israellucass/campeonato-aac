@@ -162,8 +162,26 @@ window.CAMPEONATO_AAC_DATA = {
       dataIso: "2026-12-08",
       diaSemana: "Terça-feira",
       jogos: [
-        { id: "r3-j1", horario: "20:00", casa: "maconhistas", fora: "cachorro-preta", golsCasa: null, golsFora: null },
-        { id: "r3-j2", horario: "20:30", casa: "tadalados", fora: "monjauro", golsCasa: null, golsFora: null },
+        {
+          id: "r3-j1",
+          horario: "20:00",
+          casa: "maconhistas",
+          fora: "cachorro-preta",
+          golsCasa: 3,
+          golsFora: 0,
+          artilheirosCasa: ["Garcia", "Ricardo M", "Israel (GC)"],
+          artilheirosFora: []
+        },
+        {
+          id: "r3-j2",
+          horario: "20:30",
+          casa: "tadalados",
+          fora: "monjauro",
+          golsCasa: 2,
+          golsFora: 1,
+          artilheirosCasa: ["Welder", "Pedrinho"],
+          artilheirosFora: ["Celsinho"]
+        },
         { id: "r3-j3", horario: "21:00", casa: "alcoolatras", fora: "os-nao-transa", golsCasa: null, golsFora: null }
       ]
     },
