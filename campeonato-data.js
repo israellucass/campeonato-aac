@@ -199,7 +199,9 @@ window.CAMPEONATO_AAC_DATA = {
           golsCasa: 3,
           golsFora: 0,
           artilheirosCasa: ["Jarbas (3)"],
-          artilheirosFora: []
+          artilheirosFora: [],
+          amarelosCasa: ["Luís"],
+          amarelosFora: []
         }
       ]
     },
