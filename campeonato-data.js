@@ -189,7 +189,7 @@ window.CAMPEONATO_AAC_DATA = {
           golsCasa: 4,
           golsFora: 2,
           artilheirosCasa: ["Welder (3)", "Pedrinho"],
-          artilheirosFora: ["Celsinho (2)"]
+          artilheirosFora: ["Celsinho", "Thiago Borgneth"]
         },
         {
           id: "r3-j3",
