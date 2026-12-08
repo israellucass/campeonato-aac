@@ -186,10 +186,10 @@ window.CAMPEONATO_AAC_DATA = {
           horario: "20:30",
           casa: "tadalados",
           fora: "monjauro",
-          golsCasa: 2,
-          golsFora: 1,
-          artilheirosCasa: ["Welder", "Pedrinho"],
-          artilheirosFora: ["Celsinho"]
+          golsCasa: 4,
+          golsFora: 2,
+          artilheirosCasa: ["Welder (3)", "Pedrinho"],
+          artilheirosFora: ["Celsinho (2)"]
         },
         { id: "r3-j3", horario: "21:00", casa: "alcoolatras", fora: "os-nao-transa", golsCasa: null, golsFora: null }
       ]
