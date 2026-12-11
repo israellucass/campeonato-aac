@@ -41,7 +41,7 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#2563EB",
       corEscura: "#16337A",
       cabecaDeChave: "João",
-      elenco: ["Barros (fixo)", "Digão", "Wesley", "Pedrinho", "Tibério", "Darlison", "Jean Galvão", "Welder"]
+      elenco: ["Barros (fixo)", "Digão", "Wesley", "Pedrinho", "Tibério", "Darlison", "Jean Galvão", "Welder", "Keno"]
     },
     {
       id: "alcoolatras",
@@ -59,7 +59,7 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#F05A1F",
       corEscura: "#7A280A",
       cabecaDeChave: "Clebinho",
-      elenco: ["André (fixo)", "Luiz", "Jonas Marques", "Cleo", "Giuliano", "Cadidi", "Ribeiro", "Israel"]
+      elenco: ["André (fixo)", "Luiz", "Jonas Marques", "Cleo", "Giuliano", "Cadidi", "Ribeiro", "Israel", "Igo"]
     },
     {
       id: "os-nao-transa",
@@ -77,7 +77,7 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#E12D58",
       corEscura: "#6E1329",
       cabecaDeChave: "Gabriel",
-      elenco: ["Laercio (fixo)", "Celsinho", "Pimenta", "Igor", "Thiago Borgneth", "Rodolfo", "Luis Carlos", "Marcílio", "Dioilson (Cibuca)"]
+      elenco: ["Laercio (fixo)", "Celsinho", "Pimenta", "Thiago Borgneth", "Rodolfo", "Luis Carlos", "Marcílio", "Dioilson (Cibuca)"]
     }
   ],
   rodadas: [
