@@ -281,10 +281,35 @@
 
   function computeBracket(standings) {
     const { semifinais, final } = appState.data.mataMata;
-    const hasAnyGroupMatch = standings.totalGroupPlayed > 0;
+    const totalRounds = appState.data.rodadas.length;
+    const maxPts = (row) => row.pts + (totalRounds - row.j) * appState.data.regras.vitoriaPontos;
+
+    // Só exibe um time na semifinal quando a 1ª fase terminar OU quando a posição exata já estiver matematicamente definida
+    const isSeedMathematicallyLocked = (seedIndex) => {
+      if (standings.groupStageComplete) return true;
+      const idx = seedIndex - 1;
+      const target = standings.rows[idx];
+      if (!target || target.j === 0) return false;
+
+      const targetMin = target.pts;
+      const targetMax = maxPts(target);
+
+      for (let i = 0; i < standings.rows.length; i += 1) {
+        if (i === idx) continue;
+        const other = standings.rows[i];
+        if (i < idx) {
+          // Todo time acima precisa estar estritamente garantido acima
+          if (other.pts <= targetMax) return false;
+        } else {
+          // Todo time abaixo precisa estar estritamente garantido abaixo
+          if (maxPts(other) >= targetMin) return false;
+        }
+      }
+      return true;
+    };
 
     const getSeedTeam = (seedIndex) => {
-      if (!hasAnyGroupMatch) return null;
+      if (!isSeedMathematicallyLocked(seedIndex)) return null;
       return standings.rows[seedIndex - 1]?.team || null;
     };
 
@@ -749,12 +774,9 @@
         ? `<span class="ko-team-name">${escapeHtml(team.nome)}</span>`
         : `<span class="ko-team-name is-tbd">${escapeHtml(seedLabel)}</span>`;
 
-      const subHtml =
-        team && isProvisional && !isFinal
-          ? `<span class="ko-team-sub">${escapeHtml(seedLabel)} (prévia)</span>`
-          : team
-            ? `<span class="ko-team-sub">${escapeHtml(seedLabel)}</span>`
-            : `<span class="ko-team-sub">Aguardando definição</span>`;
+      const subHtml = team
+        ? `<span class="ko-team-sub">${escapeHtml(seedLabel)}</span>`
+        : `<span class="ko-team-sub">Aguardando definição</span>`;
 
       const scoreControl = appState.editMode
         ? `<input
@@ -883,12 +905,13 @@
     const isProvisional = !standings.groupStageComplete;
 
     if (els.knockoutStatusNote) {
+      const confirmedCount = [bracket.sf1.home, bracket.sf1.away, bracket.sf2.home, bracket.sf2.away].filter(Boolean).length;
       if (standings.groupStageComplete) {
         els.knockoutStatusNote.textContent = "Classificados da 1ª fase confirmados";
-      } else if (standings.totalGroupPlayed > 0) {
-        els.knockoutStatusNote.textContent = "Confrontos provisórios com a 1ª fase em andamento";
+      } else if (confirmedCount > 0) {
+        els.knockoutStatusNote.textContent = "Exibindo apenas posições já definidas matematicamente";
       } else {
-        els.knockoutStatusNote.textContent = "Definido ao fim das 5 rodadas";
+        els.knockoutStatusNote.textContent = "Definido após confirmação matemática ou ao fim das 5 rodadas";
       }
     }
 
