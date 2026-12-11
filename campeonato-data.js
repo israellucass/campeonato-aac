@@ -235,7 +235,16 @@ window.CAMPEONATO_AAC_DATA = {
           vermelhosCasa: ["Pedrinho"],
           vermelhosFora: []
         },
-        { id: "r4-j3", horario: "21:00", casa: "alcoolatras", fora: "monjauro", golsCasa: null, golsFora: null }
+        {
+          id: "r4-j3",
+          horario: "21:00",
+          casa: "alcoolatras",
+          fora: "monjauro",
+          golsCasa: 3,
+          golsFora: 1,
+          artilheirosCasa: ["Weslly (2)", "Luís"],
+          artilheirosFora: ["Gabriel"]
+        }
       ]
     },
     {
