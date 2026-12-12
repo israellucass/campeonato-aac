@@ -32,7 +32,7 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#19A957",
       corEscura: "#0E4D2B",
       cabecaDeChave: "Arthur",
-      elenco: ["Wilson (fixo)", "Kaio", "Ricardo M", "Jamil", "Garcia", "Ramon", "PTK", "Mateus Danone"]
+      elenco: ["Wilson (fixo)", "Kaio", "Ricardo M", "Jamil", "Garcia", "Ramon", "PTK", "Mateus Danone", "Zé Filho"]
     },
     {
       id: "tadalados",
@@ -41,7 +41,8 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#2563EB",
       corEscura: "#16337A",
       cabecaDeChave: "João",
-      elenco: ["Barros (fixo)", "Digão", "Wesley", "Pedrinho", "Tibério", "Darlison", "Jean Galvão", "Welder", "Keno"]
+      elenco: ["Barros (fixo)", "Digão", "Wesley", "Pedrinho", "Tibério", "Darlison", "Jean Galvão", "Welder", "Keno"],
+      lesionados: ["Digão"]
     },
     {
       id: "alcoolatras",
