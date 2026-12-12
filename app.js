@@ -1027,17 +1027,28 @@
         const players = Array.isArray(team.elenco) ? team.elenco : [];
         const count = (team.cabecaDeChave ? 1 : 0) + players.length;
 
+        const injuredSet = new Set(
+          (Array.isArray(team.lesionados) ? team.lesionados : []).map((n) => n.trim().toLowerCase())
+        );
+
         const captainSuspRound = team.cabecaDeChave
           ? suspendedMap.get(`${team.id}|${team.cabecaDeChave.trim().toLowerCase()}`)
           : null;
+        const captainInjured = team.cabecaDeChave
+          ? injuredSet.has(team.cabecaDeChave.trim().toLowerCase())
+          : false;
 
         const playersHtml = players
           .map((rawName) => {
             const isFixo = /\(fixo\)/i.test(rawName);
             const cleanName = rawName.replace(/\s*\(fixo\)\s*/i, "").trim();
             const suspRound = suspendedMap.get(`${team.id}|${cleanName.toLowerCase()}`);
+            const isInjured = injuredSet.has(cleanName.toLowerCase());
             const roleTags = [
               isFixo ? '<span class="roster-role-note">Fixo</span>' : "",
+              isInjured
+                ? '<span class="roster-injured-note" title="Atleta lesionado"><i class="injury-cross" aria-hidden="true">+</i>Lesionado</span>'
+                : "",
               suspRound
                 ? `<span class="roster-suspended-note" title="Suspenso na Rodada ${suspRound} (Art. 9º)"><i class="red-card-chip" aria-hidden="true"></i>Suspenso R${suspRound}</span>`
                 : ""
@@ -1045,7 +1056,7 @@
               .filter(Boolean)
               .join("");
             return `
-              <li class="roster-player ${isFixo ? "is-fixo" : ""}">
+              <li class="roster-player ${isFixo ? "is-fixo" : ""} ${isInjured ? "is-injured" : ""}">
                 <span>${escapeHtml(cleanName)}</span>
                 ${roleTags ? `<span class="roster-tags">${roleTags}</span>` : ""}
               </li>
