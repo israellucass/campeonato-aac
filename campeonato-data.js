@@ -41,8 +41,8 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#2563EB",
       corEscura: "#16337A",
       cabecaDeChave: "João",
-      elenco: ["Barros (fixo)", "Digão", "Wesley", "Pedrinho", "Tibério", "Darlison", "Jean Galvão", "Welder", "Keno"],
-      lesionados: ["Digão"]
+      elenco: ["Barros (fixo)", "Digão", "Wesley", "Pedrinho", "Tibério", "Darlison", "Jean Galvão", "Welder", "Keno", "Diego Martins"],
+      lesionados: ["Diego Martins"]
     },
     {
       id: "alcoolatras",
