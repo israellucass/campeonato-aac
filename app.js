@@ -1165,8 +1165,15 @@
     return selected;
   }
 
+  let scorersMorphTimer = null;
+
   function renderScorersBanner(standings) {
     if (!els.scorersBanner) return;
+    if (scorersMorphTimer) {
+      clearInterval(scorersMorphTimer);
+      scorersMorphTimer = null;
+    }
+
     const allScorers = computeTopScorers(standings);
     if (allScorers.length === 0) {
       els.scorersBanner.hidden = true;
@@ -1175,40 +1182,124 @@
     }
 
     const scorers = selectFairTopScorers(allScorers, 3);
-    const leader = scorers[0];
-    const runners = scorers.slice(1, 3);
+    const topGoals = scorers[0].goals;
+    const tiedCount = scorers.filter((s) => s.goals === topGoals).length;
     const goalWord = (n) => (n === 1 ? "gol" : "gols");
+    const scorerKey = (s) => `${s.team?.id || "t"}::${s.name}`;
 
-    const runnersHtml = runners
-      .map(
-        (item, idx) => `
-          <div class="scorer-runner">
-            <span class="scorer-runner-rank">${idx + 2}º</span>
-            ${renderTeamBadge(item.team, true)}
-            <div class="scorer-runner-info">
-              <span class="scorer-runner-name">${escapeHtml(item.name)}</span>
-              <span class="scorer-runner-team">${escapeHtml(item.team?.nome || "")}</span>
+    let activeOffset = 0;
+    let isHovered = false;
+
+    const paint = (animate = false) => {
+      // Captura posições atuais para FLIP morph
+      const beforeRects = new Map();
+      if (animate) {
+        els.scorersBanner.querySelectorAll("[data-morph-id]").forEach((el) => {
+          beforeRects.set(el.dataset.morphId, el.getBoundingClientRect());
+        });
+      }
+
+      // Rotaciona apenas os líderes empatados no topo
+      const rotated =
+        tiedCount > 1
+          ? [
+              ...scorers.slice(activeOffset, tiedCount),
+              ...scorers.slice(0, activeOffset),
+              ...scorers.slice(tiedCount)
+            ]
+          : scorers;
+
+      const leader = rotated[0];
+      const runners = rotated.slice(1, 3);
+      const leaderKey = scorerKey(leader);
+
+      const runnersHtml = runners
+        .map((item, idx) => {
+          const rank = item.goals === topGoals ? 1 : idx + 2;
+          const key = scorerKey(item);
+          return `
+            <div class="scorer-runner" data-morph-id="row-${escapeHtml(key)}">
+              <span class="scorer-runner-rank ${rank === 1 ? "is-tied" : ""}">${rank}º</span>
+              <span class="scorer-morph-badge" data-morph-id="badge-${escapeHtml(key)}">${renderTeamBadge(item.team, true)}</span>
+              <div class="scorer-runner-info">
+                <span class="scorer-runner-name" data-morph-id="name-${escapeHtml(key)}">${escapeHtml(item.name)}</span>
+                <span class="scorer-runner-team" data-morph-id="team-${escapeHtml(key)}">${escapeHtml(item.team?.nome || "")}</span>
+              </div>
+              <span class="scorer-runner-goals">${item.goals} ${goalWord(item.goals)}</span>
             </div>
-            <span class="scorer-runner-goals">${item.goals} ${goalWord(item.goals)}</span>
-          </div>
-        `
-      )
-      .join("");
+          `;
+        })
+        .join("");
 
-    els.scorersBanner.hidden = false;
-    els.scorersBanner.classList.toggle("is-single", runners.length === 0);
-    els.scorersBanner.innerHTML = `
-      <div class="scorer-leader">
-        <span class="scorer-kicker">Artilharia</span>
-        <h3 class="scorer-leader-name">${escapeHtml(leader.name)}</h3>
-        <div class="scorer-leader-meta">
-          ${renderTeamBadge(leader.team, true)}
-          <span class="scorer-leader-team">${escapeHtml(leader.team?.nome || "")}</span>
-          <span class="scorer-leader-goals"><strong>${leader.goals}</strong> ${goalWord(leader.goals)}</span>
+      const dotsHtml =
+        tiedCount > 1
+          ? `<span class="scorer-morph-dots" aria-hidden="true">${Array.from({ length: tiedCount })
+              .map((_, i) => `<span class="scorer-morph-dot ${i === activeOffset ? "is-active" : ""}"></span>`)
+              .join("")}</span>`
+          : "";
+
+      els.scorersBanner.hidden = false;
+      els.scorersBanner.classList.toggle("is-single", runners.length === 0);
+      els.scorersBanner.innerHTML = `
+        <div class="scorer-leader" data-morph-id="row-${escapeHtml(leaderKey)}">
+          <div class="scorer-kicker-row">
+            <span class="scorer-kicker">${tiedCount > 1 ? "Artilharia • Empate" : "Artilharia"}</span>
+            ${dotsHtml}
+          </div>
+          <h3 class="scorer-leader-name" data-morph-id="name-${escapeHtml(leaderKey)}">${escapeHtml(leader.name)}</h3>
+          <div class="scorer-leader-meta">
+            <span class="scorer-morph-badge" data-morph-id="badge-${escapeHtml(leaderKey)}">${renderTeamBadge(leader.team, true)}</span>
+            <span class="scorer-leader-team" data-morph-id="team-${escapeHtml(leaderKey)}">${escapeHtml(leader.team?.nome || "")}</span>
+            <span class="scorer-leader-goals"><strong>${leader.goals}</strong> ${goalWord(leader.goals)}</span>
+          </div>
         </div>
-      </div>
-      ${runners.length > 0 ? `<div class="scorer-runners">${runnersHtml}</div>` : ""}
-    `;
+        ${runners.length > 0 ? `<div class="scorer-runners">${runnersHtml}</div>` : ""}
+      `;
+
+      if (animate && beforeRects.size > 0) {
+        const targets = els.scorersBanner.querySelectorAll("[data-morph-id]");
+        targets.forEach((el) => {
+          const prev = beforeRects.get(el.dataset.morphId);
+          if (!prev) return;
+          const next = el.getBoundingClientRect();
+          const dx = prev.left - next.left;
+          const dy = prev.top - next.top;
+          if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+          el.style.transition = "none";
+          el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          el.style.willChange = "transform";
+        });
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            targets.forEach((el) => {
+              if (!el.style.transform) return;
+              el.style.transition = "transform 560ms cubic-bezier(0.22, 1, 0.36, 1)";
+              el.style.transform = "translate3d(0, 0, 0)";
+            });
+          });
+        });
+      }
+    };
+
+    paint(false);
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (tiedCount > 1 && !prefersReducedMotion) {
+      els.scorersBanner.onmouseenter = () => {
+        isHovered = true;
+      };
+      els.scorersBanner.onmouseleave = () => {
+        isHovered = false;
+      };
+      scorersMorphTimer = setInterval(() => {
+        if (isHovered || document.hidden) return;
+        activeOffset = (activeOffset + 1) % tiedCount;
+        paint(true);
+      }, 3400);
+    }
   }
 
   function renderAll() {
