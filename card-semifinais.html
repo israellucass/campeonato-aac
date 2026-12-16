@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Semifinais — Campeonato AAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-base: #071226;
+      --bg-surface: #0D1E3D;
+      --bg-elevated: #12284F;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F8FAFC;
+      --text-secondary: #C6D5EA;
+      --text-muted: #8FA3C4;
+      --aac-green: #22C55E;
+      --aac-gold: #F5C518;
+      --aac-blue: #2F7CF6;
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-body: "Plus Jakarta Sans", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 197, 24, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(47, 124, 246, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(34, 197, 94, 0.15) 0%, transparent 45%),
+        linear-gradient(180deg, #071226 0%, #0A1833 55%, #061021 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .club-stripe {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .club-stripe span {
+      flex: 1;
+    }
+
+    .inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 44px 64px 36px;
+      gap: 32px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .mascote {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--aac-gold);
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .headline span {
+      color: var(--aac-green);
+    }
+
+    .date-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 16px 28px;
+      border-radius: 18px;
+      background: rgba(13, 30, 61, 0.85);
+      border: 1px solid rgba(245, 197, 24, 0.38);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .date-pill-top {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--aac-gold);
+      line-height: 1;
+    }
+
+    .date-pill-sub {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Main Semifinals Grid */
+    .semis-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .semi-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(18, 40, 79, 0.92) 0%, rgba(11, 26, 54, 0.96) 100%);
+      border: 1px solid var(--border-strong);
+      padding: 34px 40px 38px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .semi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--c-home), var(--aac-gold), var(--c-away));
+    }
+
+    .semi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .semi-title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .semi-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--aac-green);
+    }
+
+    .matchup {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 0;
+    }
+
+    .team-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .seed-badge {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .seed-badge.is-top {
+      background: rgba(245, 197, 24, 0.15);
+      border-color: rgba(245, 197, 24, 0.4);
+      color: var(--aac-gold);
+    }
+
+    .shield-xl {
+      width: 164px;
+      height: 178px;
+      clip-path: polygon(50% 0%, 96% 14%, 96% 62%, 50% 100%, 4% 62%, 4% 14%);
+      background: linear-gradient(155deg, var(--c1) 0%, var(--c2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .shield-xl svg {
+      width: 58%;
+      height: 58%;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .team-stats {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .vs-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1E3A6E 0%, #0C1B38 100%);
+      border: 2px solid rgba(245, 197, 24, 0.45);
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--aac-gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .semi-foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .semi-foot strong {
+      color: var(--aac-gold);
+      margin-left: 6px;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: rgba(13, 30, 61, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .info-strip strong {
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .footer-url {
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="card-root">
+    <div class="club-stripe">
+      <span style="background:#0097A7"></span>
+      <span style="background:#149B57"></span>
+      <span style="background:#39B54A"></span>
+      <span style="background:#0E4EB5"></span>
+      <span style="background:#F26522"></span>
+      <span style="background:#DF3B1A"></span>
+    </div>
+    <div class="inner" id="card-inner"></div>
+  </div>
+
+  <script src="campeonato-data.js"></script>
+  <script>
+    (() => {
+      const data = window.CAMPEONATO_AAC_DATA;
+      const TEAM_ICONS = {
+        maconhistas: `<svg viewBox="230 205 476 430" fill="currentColor" aria-hidden="true"><path d="M467.3 230.8c-3.6 9.1-9.9 27.6-13.2 38.7-1.8 6.1-6.1 24.6-8 34.5-8.7 46.4-9.2 88.1-1.2 123.5.5 2.2 1.2 5.6 1.6 7.5s1.2 4.3 1.7 5.2c1.6 3.3-.8 1.8-4.2-2.5-15.3-19.2-35.9-37.3-57.6-50.4-8.7-5.3-33.4-17.8-46.9-23.8-2.2-1-7.4-3.3-11.5-5.2s-8.5-3.9-9.7-4.4c-1.3-.5-3.3-1.3-4.5-1.8-6.5-2.6-16.8-6.5-20.8-7.7-2.5-.8-5.4-1.9-6.5-2.4-4.6-2.1-20.7-7.1-21.2-6.6-.6.6 12.2 23.3 18.1 32.1 18.9 28.3 48.8 57.8 83.6 82.6 12.1 8.6 31.5 21.4 37.8 24.9 2.3 1.3 4.2 2.7 4.2 3.2 0 1-1.8 1-16.1-.3-8.8-.8-13.8-.8-19.2.1-14 2.2-22.2 4.1-44.7 10.6-26.5 7.6-38.2 11.5-38.7 12.9-.7 2.3 31.2 13 54.2 18 8 1.8 25.1 3.5 35 3.5 19.4 0 38.4-3 58.9-9.5 2.7-.9 5.1-1.4 5.3-1.1.2.2-1.7 1.9-4.2 3.6-13.4 9.2-27.7 28-40.4 53.3-3.9 7.6-3.3 7.4 15.1-4.1 20.5-12.8 41.1-30 47.9-40.1 1.9-2.8 3.8-5.1 4.3-5.1.4 0 .4 7 0 15.7-.5 8.7-.9 24.3-.9 34.8v19h15v-19c0-10.5-.4-26.1-.8-34.8-.5-8.6-.5-15.7 0-15.7.4 0 2 2 3.6 4.4 3.4 5.4 15.6 17.2 26.2 25.2 8.8 6.7 24.3 17.4 25.1 17.4.3 0 1.8.8 3.2 1.9 4.6 3.2 10.4 6.2 11 5.7 1-1-9.4-20-18.2-33.4-5.6-8.5-17.3-20.6-24.8-25.6-5.8-3.9-5.4-4.4 1.9-2.1 14 4.4 24 6.6 39.3 8.5 15.4 1.9 39.5.8 54.5-2.5 13.6-2.9 17.2-3.9 29-7.7 14.6-4.8 25.5-9.2 25.2-10.3-.5-1.4-12.2-5.3-38.7-12.9-19.9-5.7-24.2-6.8-33-8.5-3-.5-8.3-1.5-11.6-2.2-4.6-.8-9.5-.8-19.4 0-7.3.6-13.9 1.1-14.6 1.1-2.6 0-1.4-1.6 2.9-4 13.2-7.3 50.2-33.4 64.7-45.7 28.7-24.2 53.9-54.1 67.8-80.3.7-1.4 2.7-4.9 4.4-7.8 1.6-2.9 2.8-5.5 2.5-5.8-.4-.5-15.5 4.3-25.8 8.1-2.4.9-8 3-12.4 4.7-4.4 1.6-9 3.4-10.2 3.9-1.3.5-3.3 1.3-4.5 1.8-1.3.5-6.1 2.6-10.8 4.8s-10.5 4.8-13 5.9c-2.5 1-12.6 5.9-22.5 10.9-18.6 9.4-34.5 19.4-47.5 29.9-8.9 7.2-24.4 22.8-30.8 30.9-2.5 3.1-4.7 5.5-4.9 5.3s.6-4.4 1.7-9.2c6.1-25.2 8.3-54.7 6-81.3-1.3-15.2-2.9-29.3-4.1-36.1-5-27.7-7.6-38.2-14.9-61-6.4-19.7-12.3-34-14-34-1 0-3 3.7-5.7 10.8"/></svg>`,
+        tadalados: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M7.5 6.8h3.8v10.4H7.5a5.2 5.2 0 0 1 0-10.4Zm5.2 0h3.8a5.2 5.2 0 0 1 0 10.4h-3.8V6.8Z"/></g></svg>`,
+        alcoolatras: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.4 2.1c1.2 0 2.2.5 2.9 1.3.4-.2.9-.3 1.4-.3 1.7 0 3.1 1.3 3.2 2.9.6.5 1 1.3 1 2.2 0 .6-.2 1.2-.5 1.7h1.2c1.6 0 2.9 1.3 2.9 2.9v3.4c0 1.6-1.3 2.9-2.9 2.9h-1.8l.2 1.4c.2 1.1-.7 2-1.8 2H6.4c-1.1 0-2-.9-1.8-2l.6-5.2c-.8-.3-1.4-1.1-1.4-2 0-.7.3-1.4.8-1.8-.3-.6-.4-1.2-.3-1.9-1.1-.5-1.9-1.6-1.9-2.9 0-1.7 1.4-3.1 3.1-3.1.4 0 .8.1 1.1.2.6-1 1.7-1.7 2.9-1.7h.9Zm7.2 9.7h2c.5 0 .9.4.9.9v3.4c0 .5-.4.9-.9.9h-2v-5.2ZM7.4 10.6c-.4 0-.7.3-.7.7v7.5c0 .4.3.7.7.7s.7-.3.7-.7v-7.5c0-.4-.3-.7-.7-.7Zm3.3 2.2c0 .6.4 1 1 1s1-.4 1-1v-2.1c.6.3 1.3.4 2 .3v7.8c0 .4.3.7.7.7s.7-.3.7-.7v-8.1c.5-.2.9-.6 1.2-1-.6.3-1.3.5-2.1.5-.8 0-1.6-.3-2.2-.8-.6.5-1.4.8-2.2.8-.8 0-1.5-.2-2.1-.6v.5c0 .7.4 1.3 1 1.6v1.1Zm-4.2 7.5c2.2.8 6.8.8 9 0v-.9c-2.2.7-6.8.7-9 0v.9Z"/></svg>`,
+        "cachorro-preta": `<svg viewBox="620 540 1000 1000" fill="currentColor" aria-hidden="true"><path transform="translate(2260 -20) scale(-1 1)" d="M1330.1 567c-5.6 2.6-14.8 10-23.7 19.2-16.4 16.8-26.3 31.4-40.3 59.3-13.4 26.7-23.9 44.2-43 70.9-16.7 23.6-34.6 44.3-46.4 53.7-8.2 6.5-15.3 7.7-58.2 9.9-77.4 3.8-117.4 21.1-145 62.5-13.5 20.2-31.3 35-58.2 48.5-18.9 9.4-36 14.7-63.3 19.5-18.4 3.2-52.3 11.9-85 21.6-32.4 9.7-99.3 31.5-108.7 35.4-7.8 3.3-11.7 22.5-7.8 38.7 6.2 25.1 19.7 47.3 51.4 84.2 28.7 33.3 41.5 45.3 58.6 55 18.6 10.7 34.7 14.2 71.5 15.6 13.5.5 29 1.7 34.5 2.5 12.9 2 31.9 7 40.8 10.6 16.5 6.8 28.8 8 51.2 5.1 25.1-3.4 39.5-.2 68.5 15 26.9 14 51.5 32.6 79.9 60.3 37.1 36.2 43.4 49.5 58.2 124 7.4 37.2 12.9 59.2 18.5 74.1 3.2 8.6 10.6 23.4 14.7 29.4 4 5.8 17.1 19 18.8 18.9.8 0 3.8-3.4 6.7-7.5s9.2-12.2 13.9-18.2c81.2-101.4 216.2-186.4 353.1-222.2 4.2-1.1 4.2-1.1 4.2-5.6 0-6.3-1.8-9.2-12.4-19.7-14.7-14.6-33.4-40.8-64.3-90.2-26.6-42.5-70.6-122.2-99.7-180.3-19-37.9-26-53.9-29.6-67-4-14.8-8.5-24-16.7-34.1l-2.8-3.4.5-13.1c.3-7.2.5-23.2.4-35.6-.1-24.2-.3-26.4-6.9-53-1.8-7.4-4.1-17.9-5-23.3-2.9-17.6-1.7-46 2.7-59.7 1.6-5.1 4.4-10.4 10.4-19.7 6.8-10.4 7.6-13.5 4-15.8-3.5-2.3-14.1-3.1-21.8-1.6-9.8 1.9-18.3 6.7-26.4 14.6-3.9 3.8-8.1 8.3-9.3 10l-2.2 3 .6-5.2c1.1-10.2 11.8-48.8 19.4-70.3 3.2-9 3.9-14.8 1.9-16.8-1.6-1.6-2.5-1.5-7.7.8"/></svg>`,
+        "os-nao-transa": `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ont-slash-cut"><rect width="24" height="24" fill="#fff"/><line x1="4.5" y1="4.5" x2="19.5" y2="19.5" stroke="#000" stroke-width="5.2"/></mask></defs><g mask="url(#ont-slash-cut)" transform="translate(3.6 3.6) scale(0.7)"><path d="M12 1.8c-1.1 0-1.9.8-1.9 1.8v.4a5.7 5.7 0 0 0-3.9 5.4v8.2h11.6V9.4A5.7 5.7 0 0 0 13.9 4v-.4c0-1-.8-1.8-1.9-1.8Zm-6.6 17a1.7 1.7 0 0 0 0 3.4h13.2a1.7 1.7 0 0 0 0-3.4H5.4Z"/></g><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="5.2" y1="5.2" x2="18.8" y2="18.8" stroke="currentColor" stroke-width="2.2"/></svg>`,
+        monjauro: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18.5 1.8 3.7 3.7"/><path d="m17.3 6.8 3-3"/><path d="M19.5 8.8 8.4 19.9c-1 1-2.6 1-3.6 0l-.7-.7c-1-1-1-2.6 0-3.6L15.2 4.5"/><path d="m8.8 11 4.2 4.2"/><path d="m4.8 19.2-3 3"/><path d="m14.2 3.5 6.3 6.3"/></svg>`
+      };
+
+      const statsMap = new Map(
+        data.times.map((t) => [t.id, { team: t, pts: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, sg: 0, cv: 0, ca: 0 }])
+      );
+      const h2h = new Map();
+      for (const r of data.rodadas) {
+        for (const j of r.jogos) {
+          const h = statsMap.get(j.casa);
+          const a = statsMap.get(j.fora);
+          if (h && a) {
+            h.cv += (j.vermelhosCasa || []).length;
+            a.cv += (j.vermelhosFora || []).length;
+            h.ca += (j.amarelosCasa || []).length;
+            a.ca += (j.amarelosFora || []).length;
+          }
+          if (!Number.isInteger(j.golsCasa) || !Number.isInteger(j.golsFora)) continue;
+          h.j++; a.j++;
+          h.gp += j.golsCasa; h.gc += j.golsFora;
+          a.gp += j.golsFora; a.gc += j.golsCasa;
+          if (j.golsCasa > j.golsFora) { h.v++; h.pts += 3; a.d++; }
+          else if (j.golsCasa < j.golsFora) { a.v++; a.pts += 3; h.d++; }
+          else { h.e++; a.e++; h.pts++; a.pts++; }
+          const key = [j.casa, j.fora].sort().join("|");
+          h2h.set(key, { casa: j.casa, fora: j.fora, gc: j.golsCasa, gf: j.golsFora });
+        }
+      }
+
+      const rows = Array.from(statsMap.values()).map((r) => ({ ...r, sg: r.gp - r.gc }));
+      rows.sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        const m = h2h.get([a.team.id, b.team.id].sort().join("|"));
+        if (m) {
+          const ga = m.casa === a.team.id ? m.gc : m.gf;
+          const gb = m.casa === b.team.id ? m.gc : m.gf;
+          if (ga !== gb) return gb - ga;
+        }
+        if (b.v !== a.v) return b.v - a.v;
+        if (b.sg !== a.sg) return b.sg - a.sg;
+        if (b.gp !== a.gp) return b.gp - a.gp;
+        if (a.cv !== b.cv) return a.cv - b.cv;
+        if (a.ca !== b.ca) return a.ca - b.ca;
+        return a.team.nome.localeCompare(b.team.nome, "pt-BR");
+      });
+
+      const { semifinais } = data.mataMata;
+      const renderSemi = (match) => {
+        const homeRow = rows[match.seedCasa - 1];
+        const awayRow = rows[match.seedFora - 1];
+        const home = homeRow.team;
+        const away = awayRow.team;
+        return `
+          <article class="semi-card" style="--c-home:${home.cor};--c-away:${away.cor}">
+            <div class="semi-head">
+              <span class="semi-title">${match.titulo}</span>
+              <span class="semi-time">${match.horario}</span>
+            </div>
+            <div class="matchup">
+              <div class="team-col">
+                <span class="seed-badge ${match.seedCasa === 1 ? "is-top" : ""}">${match.seedCasa}º colocado</span>
+                <div class="shield-xl" style="--c1:${home.cor};--c2:${home.corEscura}">
+                  ${TEAM_ICONS[home.id] || home.sigla}
+                </div>
+                <span class="team-name">${home.nome}</span>
+                <span class="team-stats">${homeRow.pts} pts • ${homeRow.v}V ${homeRow.e}E ${homeRow.d}D</span>
+              </div>
+              <div class="vs-badge">VS</div>
+              <div class="team-col">
+                <span class="seed-badge">${match.seedFora}º colocado</span>
+                <div class="shield-xl" style="--c1:${away.cor};--c2:${away.corEscura}">
+                  ${TEAM_ICONS[away.id] || away.sigla}
+                </div>
+                <span class="team-name">${away.nome}</span>
+                <span class="team-stats">${awayRow.pts} pts • ${awayRow.v}V ${awayRow.e}E ${awayRow.d}D</span>
+              </div>
+            </div>
+            <div class="semi-foot">
+              Jogo único • Empate vai para os <strong>Pênaltis</strong>
+            </div>
+          </article>
+        `;
+      };
+
+      document.getElementById("card-inner").innerHTML = `
+        <header class="header">
+          <div class="brand">
+            <img class="mascote" src="assets/mascote.png" alt="Mascote AAC" />
+            <div class="brand-text">
+              <span class="eyebrow">Campeonato Alto do Calhau • Mata-Mata</span>
+              <h1 class="headline">SEMIFINAIS <span>DEFINIDAS</span></h1>
+            </div>
+          </div>
+          <div class="date-pill">
+            <span class="date-pill-top">${semifinais.data} • ${semifinais.diaSemana.toUpperCase()}</span>
+            <span class="date-pill-sub">A partir das 20h00 • Campo ao lado do Beer Bar</span>
+          </div>
+        </header>
+
+        <section class="semis-grid">
+          ${semifinais.jogos.map(renderSemi).join("")}
+        </section>
+
+        <div class="info-strip">
+          <span>Os vencedores avançam para a <strong>Grande Final</strong></span>
+          <span>Duração: <strong>2×15 min</strong> • 7 atletas em campo</span>
+          <span>Empate no tempo normal: <strong>3 cobranças de pênaltis</strong></span>
+        </div>
+
+        <footer class="footer">
+          <span class="footer-url">campeonato-aac.vercel.app</span>
+          <span>Associação Alto do Calhau • Campo ao lado do Beer Bar</span>
+        </footer>
+      `;
+    })();
+  </script>
+</body>
+</html>
