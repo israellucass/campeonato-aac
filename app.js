@@ -1189,11 +1189,13 @@
 
     let activeOffset = 0;
     let isHovered = false;
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const paint = (animate = false) => {
       // Captura posições atuais para FLIP morph
       const beforeRects = new Map();
-      if (animate) {
+      if (animate && !prefersReducedMotion) {
         els.scorersBanner.querySelectorAll("[data-morph-id]").forEach((el) => {
           beforeRects.set(el.dataset.morphId, el.getBoundingClientRect());
         });
@@ -1256,7 +1258,30 @@
         ${runners.length > 0 ? `<div class="scorer-runners">${runnersHtml}</div>` : ""}
       `;
 
-      if (animate && beforeRects.size > 0) {
+      if (animate && prefersReducedMotion) {
+        const targets = els.scorersBanner.querySelectorAll("[data-morph-id]");
+        targets.forEach((el) => {
+          el.style.transition = "none";
+          el.style.opacity = "0";
+        });
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            targets.forEach((el) => {
+              el.addEventListener(
+                "transitionend",
+                () => {
+                  el.style.opacity = "";
+                  el.style.transition = "";
+                },
+                { once: true }
+              );
+              el.style.transition = "opacity 200ms ease";
+              el.style.opacity = "1";
+            });
+          });
+        });
+      } else if (animate && beforeRects.size > 0) {
         const targets = els.scorersBanner.querySelectorAll("[data-morph-id]");
         targets.forEach((el) => {
           const prev = beforeRects.get(el.dataset.morphId);
@@ -1274,7 +1299,16 @@
           requestAnimationFrame(() => {
             targets.forEach((el) => {
               if (!el.style.transform) return;
-              el.style.transition = "transform 560ms cubic-bezier(0.22, 1, 0.36, 1)";
+              el.addEventListener(
+                "transitionend",
+                () => {
+                  el.style.willChange = "";
+                  el.style.transition = "";
+                  el.style.transform = "";
+                },
+                { once: true }
+              );
+              el.style.transition = "transform 280ms cubic-bezier(0.77, 0, 0.175, 1)";
               el.style.transform = "translate3d(0, 0, 0)";
             });
           });
@@ -1284,10 +1318,7 @@
 
     paint(false);
 
-    const prefersReducedMotion =
-      typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (tiedCount > 1 && !prefersReducedMotion) {
+    if (tiedCount > 1) {
       els.scorersBanner.onmouseenter = () => {
         isHovered = true;
       };
@@ -1623,38 +1654,38 @@ window.CAMPEONATO_AAC_DATA = ${JSON.stringify(appState.data, null, 2)};
     if (!dialog || !body || typeof dialog.showModal !== "function") return;
     if (localStorage.getItem(SEMIS_POPUP_STORAGE_KEY)) return;
 
-    const standings = computeStandings(appState.data.rodadas);
+    const standings = computeStandings();
     const bracket = computeBracket(standings);
     const { semifinais } = appState.data.mataMata;
     const sf1 = bracket.sf1;
     const sf2 = bracket.sf2;
 
-    if (!sf1.casa || !sf1.fora || !sf2.casa || !sf2.fora) return;
+    if (!sf1.home || !sf1.away || !sf2.home || !sf2.away) return;
 
     if (subtitle) {
       subtitle.textContent = `Confrontos definidos para ${semifinais.diaSemana.toLowerCase()}, ${semifinais.data}.`;
     }
 
-    const renderPopupCard = (match) => `
+    const renderPopupCard = (sf) => `
       <div class="semis-popup-card">
         <div class="semis-popup-card-head">
-          <span>${escapeHtml(match.titulo)}</span>
-          <span>${escapeHtml(semifinais.data)} • ${escapeHtml(match.horario)}</span>
+          <span>${escapeHtml(sf.match.titulo)}</span>
+          <span>${escapeHtml(semifinais.data)} • ${escapeHtml(sf.match.horario)}</span>
         </div>
         <div class="semis-popup-match">
           <div class="semis-popup-team">
-            ${teamBadge(match.casa, true)}
+            ${renderTeamBadge(sf.home, true)}
             <div class="semis-popup-team-info">
-              <span class="semis-popup-team-name">${escapeHtml(match.casa.nome)}</span>
-              <span class="semis-popup-seed">${match.seedCasa}º colocado</span>
+              <span class="semis-popup-team-name">${escapeHtml(sf.home.nome)}</span>
+              <span class="semis-popup-seed">${sf.match.seedCasa}º colocado</span>
             </div>
           </div>
           <span class="semis-popup-vs">VS</span>
           <div class="semis-popup-team is-away">
-            ${teamBadge(match.fora, true)}
+            ${renderTeamBadge(sf.away, true)}
             <div class="semis-popup-team-info">
-              <span class="semis-popup-team-name">${escapeHtml(match.fora.nome)}</span>
-              <span class="semis-popup-seed">${match.seedFora}º colocado</span>
+              <span class="semis-popup-team-name">${escapeHtml(sf.away.nome)}</span>
+              <span class="semis-popup-seed">${sf.match.seedFora}º colocado</span>
             </div>
           </div>
         </div>
