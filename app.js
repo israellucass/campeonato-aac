@@ -1215,11 +1215,11 @@
 
       const runnersHtml = runners
         .map((item, idx) => {
-          const rank = item.goals === topGoals ? 1 : idx + 2;
+          const isTiedFirst = item.goals === topGoals;
           const key = scorerKey(item);
           return `
-            <div class="scorer-runner" data-morph-id="row-${escapeHtml(key)}">
-              <span class="scorer-runner-rank ${rank === 1 ? "is-tied" : ""}">${rank}º</span>
+            <div class="scorer-runner">
+              ${isTiedFirst ? "" : `<span class="scorer-runner-rank">${idx + 2}º</span>`}
               <span class="scorer-morph-badge" data-morph-id="badge-${escapeHtml(key)}">${renderTeamBadge(item.team, true)}</span>
               <div class="scorer-runner-info">
                 <span class="scorer-runner-name" data-morph-id="name-${escapeHtml(key)}">${escapeHtml(item.name)}</span>
@@ -1241,7 +1241,7 @@
       els.scorersBanner.hidden = false;
       els.scorersBanner.classList.toggle("is-single", runners.length === 0);
       els.scorersBanner.innerHTML = `
-        <div class="scorer-leader" data-morph-id="row-${escapeHtml(leaderKey)}">
+        <div class="scorer-leader">
           <div class="scorer-kicker-row">
             <span class="scorer-kicker">${tiedCount > 1 ? "Artilharia • Empate" : "Artilharia"}</span>
             ${dotsHtml}
