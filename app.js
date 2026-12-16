@@ -1520,6 +1520,76 @@ window.CAMPEONATO_AAC_DATA = ${JSON.stringify(appState.data, null, 2)};
     });
   }
 
+  const SEMIS_POPUP_STORAGE_KEY = "campeonato_aac_semis_popup_seen";
+
+  function maybeShowSemifinalsPopup() {
+    const dialog = document.getElementById("semifinals-dialog");
+    const body = document.getElementById("semifinals-dialog-body");
+    const subtitle = document.getElementById("semifinals-dialog-subtitle");
+    const btnClose = document.getElementById("btn-close-semifinals");
+    const btnGoto = document.getElementById("btn-semis-goto-bracket");
+
+    if (!dialog || !body || typeof dialog.showModal !== "function") return;
+    if (localStorage.getItem(SEMIS_POPUP_STORAGE_KEY)) return;
+
+    const standings = computeStandings(appState.data.rodadas);
+    const bracket = computeBracket(standings);
+    const { semifinais } = appState.data.mataMata;
+    const sf1 = bracket.sf1;
+    const sf2 = bracket.sf2;
+
+    if (!sf1.casa || !sf1.fora || !sf2.casa || !sf2.fora) return;
+
+    if (subtitle) {
+      subtitle.textContent = `Confrontos definidos para ${semifinais.diaSemana.toLowerCase()}, ${semifinais.data}.`;
+    }
+
+    const renderPopupCard = (match) => `
+      <div class="semis-popup-card">
+        <div class="semis-popup-card-head">
+          <span>${escapeHtml(match.titulo)}</span>
+          <span>${escapeHtml(semifinais.data)} • ${escapeHtml(match.horario)}</span>
+        </div>
+        <div class="semis-popup-match">
+          <div class="semis-popup-team">
+            ${teamBadge(match.casa, true)}
+            <div class="semis-popup-team-info">
+              <span class="semis-popup-team-name">${escapeHtml(match.casa.nome)}</span>
+              <span class="semis-popup-seed">${match.seedCasa}º colocado</span>
+            </div>
+          </div>
+          <span class="semis-popup-vs">VS</span>
+          <div class="semis-popup-team is-away">
+            ${teamBadge(match.fora, true)}
+            <div class="semis-popup-team-info">
+              <span class="semis-popup-team-name">${escapeHtml(match.fora.nome)}</span>
+              <span class="semis-popup-seed">${match.seedFora}º colocado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    body.innerHTML = renderPopupCard(sf1) + renderPopupCard(sf2);
+
+    const markSeenAndClose = () => {
+      localStorage.setItem(SEMIS_POPUP_STORAGE_KEY, "1");
+      if (dialog.open) dialog.close();
+    };
+
+    if (btnClose) btnClose.addEventListener("click", markSeenAndClose);
+    if (btnGoto) btnGoto.addEventListener("click", markSeenAndClose);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) markSeenAndClose();
+    });
+    dialog.addEventListener("cancel", () => {
+      localStorage.setItem(SEMIS_POPUP_STORAGE_KEY, "1");
+    });
+
+    dialog.showModal();
+  }
+
   syncTopbarScroll();
   renderAll();
+  maybeShowSemifinalsPopup();
 })();

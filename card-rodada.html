@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>Card de Resultados — Campeonato AAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #060e1b;
+      --bg-surface: #0b1629;
+      --bg-surface-2: #10203b;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #f4f7fc;
+      --text-secondary: #b4c3dc;
+      --text-muted: #8496b5;
+      --aac-blue: #165ce0;
+      --aac-green: #19a957;
+      --aac-green-bright: #34d378;
+      --aac-orange: #f05a1f;
+      --aac-gold: #f5c518;
+      --aac-red: #ef4444;
+      --font-display: "DM Sans", system-ui, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 68% 65% at 18% 8%, rgba(22, 92, 224, 0.34), transparent 65%),
+        radial-gradient(ellipse 40% 52% at 6% 88%, rgba(25, 169, 87, 0.22), transparent 65%),
+        radial-gradient(ellipse 44% 56% at 94% 84%, rgba(240, 90, 31, 0.22), transparent 65%),
+        linear-gradient(180deg, #091730 0%, #060e1b 100%);
+    }
+
+    .club-stripe {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 10px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 64px 26px;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .mascot {
+      width: 108px;
+      height: auto;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .org-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1.05;
+    }
+
+    .round-headline {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--aac-green-bright);
+      line-height: 1;
+    }
+
+    .date-pill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background-color: rgba(11, 22, 41, 0.78);
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 1.05fr;
+      gap: 28px;
+      min-height: 0;
+    }
+
+    .panel {
+      background-color: rgba(11, 22, 41, 0.86);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(2, 7, 16, 0.5);
+      min-height: 0;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .panel-title-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-title-note {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--aac-green-bright);
+    }
+
+    .panel-matches {
+      border-top: 4px solid var(--aac-blue);
+    }
+
+    .matches-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .match-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background-color: rgba(16, 32, 59, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .match-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 152px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+    }
+
+    .team-side {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .team-side.home {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .team-side.away {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-side.is-winner .team-name {
+      color: #ffffff;
+    }
+
+    .team-side.is-draw .team-name {
+      color: #e6eefb;
+    }
+
+    .shield {
+      width: 42px;
+      height: 46px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(155deg, var(--c1), var(--c2));
+      clip-path: polygon(50% 0%, 96% 14%, 96% 62%, 50% 100%, 4% 62%, 4% 14%);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .shield svg {
+      width: 62%;
+      height: 62%;
+      display: block;
+    }
+
+    .shield-sm {
+      width: 30px;
+      height: 33px;
+      font-size: 10px;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 64px;
+      border-radius: 14px;
+      background-color: rgba(6, 14, 27, 0.85);
+      border: 1.5px solid rgba(59, 130, 246, 0.35);
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-x {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .match-goals {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .match-goals strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Right Column: Standings + Top Scorer */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .panel-standings {
+      flex: 1.55;
+      border-top: 4px solid var(--aac-green);
+    }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      flex: 1;
+    }
+
+    .standings-table th {
+      padding: 6px 8px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .standings-table th.col-pos { width: 44px; text-align: left; padding-left: 12px; }
+    .standings-table th.col-team { text-align: left; }
+    .standings-table th.col-pts { color: #ffffff; }
+
+    .standings-table td {
+      padding: 10px 8px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .standings-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .standings-table tr.is-cutoff td {
+      border-bottom: 1.5px dashed rgba(25, 169, 87, 0.55);
+    }
+
+    .standings-table td.col-pos {
+      position: relative;
+      text-align: left;
+      padding-left: 12px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .standings-table tr.zone-g4 td.col-pos::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--aac-green);
+    }
+
+    .standings-table tr.zone-leader td.col-pos {
+      color: var(--aac-gold);
+    }
+
+    .standings-table tr.zone-leader td.col-pos::before {
+      background-color: var(--aac-gold);
+    }
+
+    .standings-table tr.zone-g4:not(.zone-leader) td.col-pos {
+      color: var(--aac-green-bright);
+    }
+
+    .standings-table td.col-team {
+      text-align: left;
+    }
+
+    .st-team-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .st-team-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .standings-table td.col-pts {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .sg-pos { color: var(--aac-green-bright) !important; font-weight: 700; }
+    .sg-neg { color: #f87171 !important; }
+
+    /* Artilheiro */
+    .panel-scorers {
+      flex: 0.7;
+      border-color: rgba(245, 197, 24, 0.34);
+      border-top: 4px solid var(--aac-gold);
+      background:
+        radial-gradient(ellipse 80% 80% at 15% 0%, rgba(245, 197, 24, 0.16), transparent 65%),
+        rgba(11, 22, 41, 0.88);
+    }
+
+    .panel-scorers .panel-title {
+      border-bottom-color: rgba(245, 197, 24, 0.25);
+    }
+
+    .trophy-icon {
+      width: 26px;
+      height: 26px;
+      color: var(--aac-gold);
+    }
+
+    .scorers-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .scorer-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background-color: rgba(245, 197, 24, 0.12);
+      border: 1px solid rgba(245, 197, 24, 0.35);
+    }
+
+    .scorer-pos {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--aac-gold);
+      width: 34px;
+    }
+
+    .scorer-tied-list {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .scorer-tied-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .scorer-tied-item + .scorer-tied-item {
+      padding-left: 18px;
+      border-left: 1px solid rgba(245, 197, 24, 0.25);
+    }
+
+    .scorer-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .scorer-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .scorer-team {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .scorer-goals {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--aac-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .footer strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="card-root">
+    <div class="club-stripe">
+      <span style="background:#0097A7"></span>
+      <span style="background:#149B57"></span>
+      <span style="background:#39B54A"></span>
+      <span style="background:#0E4EB5"></span>
+      <span style="background:#F26522"></span>
+      <span style="background:#DF3B1A"></span>
+    </div>
+    <div class="inner" id="card-inner"></div>
+  </div>
+
+  <script src="campeonato-data.js"></script>
+  <script>
+    (() => {
+      const data = window.CAMPEONATO_AAC_DATA;
+      const params = new URLSearchParams(window.location.search);
+      const lastCompleted = [...data.rodadas].reverse().find((r) => r.jogos.some((j) => Number.isInteger(j.golsCasa) && Number.isInteger(j.golsFora)));
+      const defaultRound = lastCompleted ? String(lastCompleted.numero) : "1";
+      const roundNum = Number.parseInt(params.get("rodada") || defaultRound, 10);
+      const rodada = data.rodadas.find((r) => r.numero === roundNum) || data.rodadas[0];
+      const teamMap = new Map(data.times.map((t) => [t.id, t]));
+
+      const TEAM_ICONS = {
+        maconhistas: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c-1 2.7-1.5 5.6-1.5 8.6-1.6-2.2-3.5-4-5.9-5.3.5 2.6 1.6 4.9 3.3 6.8-2.2-.6-4.5-.6-6.6.1 1.8 1.4 4 2.3 6.3 2.6-1.4.7-2.6 1.8-3.4 3.1 1.8-.1 3.5-.6 5-1.6.5-.3 1-.7 1.4-1.1v5c0 .5.4 1 .9 1h1c.5 0 .9-.5.9-1v-5c.4.4.9.8 1.4 1.1 1.5 1 3.2 1.5 5 1.6-.8-1.3-2-2.4-3.4-3.1 2.3-.3 4.5-1.2 6.3-2.6-2.1-.7-4.4-.7-6.6-.1 1.7-1.9 2.8-4.2 3.3-6.8-2.4 1.3-4.3 3.1-5.9 5.3 0-3-.5-5.9-1.5-8.6Z"/></svg>`,
+        tadalados: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M7.5 6.8h3.8v10.4H7.5a5.2 5.2 0 0 1 0-10.4Zm5.2 0h3.8a5.2 5.2 0 0 1 0 10.4h-3.8V6.8Z"/></g></svg>`,
+        alcoolatras: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 3.4a2.8 2.8 0 0 0-2.7 2.8c0 .4.1.9.3 1.2h-.3a1.1 1.1 0 0 0-1.1 1.1v10.2A2.7 2.7 0 0 0 6.1 21.4h7.6a2.7 2.7 0 0 0 2.7-2.7v-1.5h1.6a2.8 2.8 0 0 0 2.8-2.8v-3.2a2.8 2.8 0 0 0-2.8-2.8h-1.6V7.5a2.6 2.6 0 0 0-1.8-2.5 2.9 2.9 0 0 0-5.3-.5 2.7 2.7 0 0 0-2.1-1.1Zm9.2 6.8H18c.5 0 .9.4.9.9v3.2c0 .5-.4.9-.9.9h-1.6v-5Zm-9.2.6h1.7v7.5H7.2v-7.5Zm3.8 0h1.7v7.5H11v-7.5Z"/></svg>`,
+        "cachorro-preta": `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 7.1 18.2 6.4 16.8 4a1 1 0 0 0-1.8.4l-.3 2.4-6.2 1.3-2.9-2.1a.9.9 0 0 0-1.3 1l1.3 3.1-.7 1.9a3.3 3.3 0 0 0-.2 1.2v6.4a1.1 1.1 0 0 0 2.2 0v-3.8l2.3-.7v4.5a1.1 1.1 0 0 0 2.2 0v-4.7l4.2-.5v5.2a1.1 1.1 0 0 0 2.2 0v-6.9l2.3-.8a1.6 1.6 0 0 0 1.1-1.5V8.5a1.4 1.4 0 0 0-.6-1.4Z"/></svg>`,
+        "os-nao-transa": `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c-1.1 0-1.9.8-1.9 1.8v.4a5.7 5.7 0 0 0-3.9 5.4v8.2h11.6V9.4A5.7 5.7 0 0 0 13.9 4v-.4c0-1-.8-1.8-1.9-1.8Zm-6.6 17a1.7 1.7 0 0 0 0 3.4h13.2a1.7 1.7 0 0 0 0-3.4H5.4Z"/></svg>`,
+        monjauro: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18.5 1.8 3.7 3.7"/><path d="m17.3 6.8 3-3"/><path d="M19.5 8.8 8.4 19.9c-1 1-2.6 1-3.6 0l-.7-.7c-1-1-1-2.6 0-3.6L15.2 4.5"/><path d="m8.8 11 4.2 4.2"/><path d="m4.8 19.2-3 3"/><path d="m14.2 3.5 6.3 6.3"/></svg>`
+      };
+
+      const shield = (team, sm = false) =>
+        `<span class="shield ${sm ? "shield-sm" : ""}" style="--c1:${team.cor};--c2:${team.corEscura}">${TEAM_ICONS[team.id] || team.sigla}</span>`;
+
+      const parseScorer = (entry) => {
+        const str = String(entry).trim();
+        if (/\((gc|contra)\)/i.test(str)) return { name: str, goals: 0 };
+        const m = str.match(/^(.*?)\s*\((\d+)\)$/);
+        return m ? { name: m[1].trim(), goals: Number.parseInt(m[2], 10) } : { name: str, goals: 1 };
+      };
+
+      // Classificação oficial (Art. 12º)
+      const statsMap = new Map(
+        data.times.map((t) => [t.id, { team: t, pts: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, sg: 0, cv: 0, ca: 0 }])
+      );
+      const h2h = new Map();
+      for (const r of data.rodadas) {
+        for (const j of r.jogos) {
+          const h = statsMap.get(j.casa);
+          const a = statsMap.get(j.fora);
+          if (Array.isArray(j.vermelhosCasa)) h.cv += j.vermelhosCasa.length;
+          if (Array.isArray(j.vermelhosFora)) a.cv += j.vermelhosFora.length;
+          if (Array.isArray(j.amarelosCasa)) h.ca += j.amarelosCasa.length;
+          if (Array.isArray(j.amarelosFora)) a.ca += j.amarelosFora.length;
+          if (!Number.isInteger(j.golsCasa) || !Number.isInteger(j.golsFora)) continue;
+          h.j += 1; a.j += 1;
+          h.gp += j.golsCasa; h.gc += j.golsFora;
+          a.gp += j.golsFora; a.gc += j.golsCasa;
+          if (j.golsCasa > j.golsFora) {
+            h.v += 1; h.pts += 3; a.d += 1;
+            h2h.set(`${j.casa}|${j.fora}`, 1); h2h.set(`${j.fora}|${j.casa}`, -1);
+          } else if (j.golsCasa < j.golsFora) {
+            a.v += 1; a.pts += 3; h.d += 1;
+            h2h.set(`${j.casa}|${j.fora}`, -1); h2h.set(`${j.fora}|${j.casa}`, 1);
+          } else {
+            h.e += 1; a.e += 1; h.pts += 1; a.pts += 1;
+          }
+        }
+      }
+      const rows = Array.from(statsMap.values()).map((r) => ({ ...r, sg: r.gp - r.gc }));
+      const pvCounts = new Map();
+      rows.forEach((r) => { const k = `${r.pts}|${r.v}`; pvCounts.set(k, (pvCounts.get(k) || 0) + 1); });
+      rows.sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        if (b.v !== a.v) return b.v - a.v;
+        if (pvCounts.get(`${a.pts}|${a.v}`) === 2) {
+          const d = h2h.get(`${a.team.id}|${b.team.id}`) || 0;
+          if (d !== 0) return -d;
+        }
+        if (b.sg !== a.sg) return b.sg - a.sg;
+        if (b.gp !== a.gp) return b.gp - a.gp;
+        if (a.gc !== b.gc) return a.gc - b.gc;
+        if (a.cv !== b.cv) return a.cv - b.cv;
+        if (a.ca !== b.ca) return a.ca - b.ca;
+        return a.team.nome.localeCompare(b.team.nome, "pt-BR");
+      });
+
+      // Artilharia justa (só grupos inteiros que cabem no top 3)
+      const totals = new Map();
+      for (const r of data.rodadas) {
+        for (const j of r.jogos) {
+          for (const [list, tid] of [[j.artilheirosCasa, j.casa], [j.artilheirosFora, j.fora]]) {
+            if (!Array.isArray(list)) continue;
+            for (const entry of list) {
+              const { name, goals } = parseScorer(entry);
+              if (!name || goals <= 0) continue;
+              const key = `${tid}|${name.toLowerCase()}`;
+              const prev = totals.get(key) || { name, team: teamMap.get(tid), goals: 0 };
+              prev.goals += goals;
+              totals.set(key, prev);
+            }
+          }
+        }
+      }
+      const sortedScorers = Array.from(totals.values()).sort((a, b) => b.goals - a.goals || a.name.localeCompare(b.name, "pt-BR"));
+      const topScorers = [];
+      for (let i = 0; i < sortedScorers.length; ) {
+        const g = sortedScorers[i].goals;
+        let j = i;
+        while (j < sortedScorers.length && sortedScorers[j].goals === g) j += 1;
+        if (topScorers.length + (j - i) <= 3) topScorers.push(...sortedScorers.slice(i, j));
+        else break;
+        i = j;
+      }
+      if (topScorers.length === 0 && sortedScorers.length > 0) topScorers.push(sortedScorers[0]);
+
+      const matchesHtml = rodada.jogos
+        .map((j) => {
+          const home = teamMap.get(j.casa);
+          const away = teamMap.get(j.fora);
+          const hWin = j.golsCasa > j.golsFora;
+          const aWin = j.golsFora > j.golsCasa;
+          const draw = j.golsCasa === j.golsFora;
+          const gCasa = (j.artilheirosCasa || []).join(", ");
+          const gFora = (j.artilheirosFora || []).join(", ");
+          const gParts = [gCasa, gFora].filter(Boolean);
+          const goalsLine = gParts.length
+            ? `<div class="match-goals"><strong>Gols:</strong> ${gParts.join(" • ")}</div>`
+            : "";
+
+          return `
+            <div class="match-box">
+              <div class="match-line">
+                <div class="team-side home ${hWin ? "is-winner" : draw ? "is-draw" : ""}">
+                  <span class="team-name">${home.nome}</span>
+                  ${shield(home)}
+                </div>
+                <div class="score-box">
+                  <span>${j.golsCasa ?? "-"}</span>
+                  <span class="score-x">x</span>
+                  <span>${j.golsFora ?? "-"}</span>
+                </div>
+                <div class="team-side away ${aWin ? "is-winner" : draw ? "is-draw" : ""}">
+                  ${shield(away)}
+                  <span class="team-name">${away.nome}</span>
+                </div>
+              </div>
+              ${goalsLine}
+            </div>
+          `;
+        })
+        .join("");
+
+      const standingsHtml = rows
+        .map((r, i) => {
+          const pos = i + 1;
+          const sgText = r.sg > 0 ? `+${r.sg}` : String(r.sg);
+          const sgCls = r.sg > 0 ? "sg-pos" : r.sg < 0 ? "sg-neg" : "";
+          const cls = [pos <= 4 ? "zone-g4" : "", pos === 1 ? "zone-leader" : "", pos === 4 ? "is-cutoff" : ""].filter(Boolean).join(" ");
+          return `
+            <tr class="${cls}">
+              <td class="col-pos">${pos}</td>
+              <td class="col-team">
+                <div class="st-team-cell">
+                  ${shield(r.team, true)}
+                  <span class="st-team-name">${r.team.nome}</span>
+                </div>
+              </td>
+              <td class="col-pts">${r.pts}</td>
+              <td>${r.j}</td>
+              <td>${r.v}</td>
+              <td>${r.gp}</td>
+              <td class="${sgCls}">${sgText}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const groupedScorers = [];
+      let currentRank = 1;
+      topScorers.forEach((s, i) => {
+        if (i > 0 && s.goals < topScorers[i - 1].goals) {
+          currentRank = i + 1;
+        }
+        const lastGroup = groupedScorers[groupedScorers.length - 1];
+        if (lastGroup && lastGroup.goals === s.goals) {
+          lastGroup.players.push(s);
+        } else {
+          groupedScorers.push({ rank: currentRank, goals: s.goals, players: [s] });
+        }
+      });
+
+      const scorersHtml = groupedScorers
+        .map(
+          (g) => `
+            <div class="scorer-row">
+              <span class="scorer-pos">${g.rank}º</span>
+              <div class="scorer-tied-list">
+                ${g.players
+                  .map(
+                    (s) => `
+                      <div class="scorer-tied-item">
+                        ${shield(s.team, true)}
+                        <div class="scorer-info">
+                          <span class="scorer-name">${s.name}</span>
+                          <span class="scorer-team">${s.team.nome}</span>
+                        </div>
+                      </div>
+                    `
+                  )
+                  .join("")}
+              </div>
+              <span class="scorer-goals">${g.goals} ${g.goals === 1 ? "gol" : "gols"}</span>
+            </div>
+          `
+        )
+        .join("");
+
+      document.getElementById("card-inner").innerHTML = `
+        <header class="header">
+          <div class="header-left">
+            <img src="assets/mascote.png" alt="Mascote AAC" class="mascot">
+            <div class="title-stack">
+              <div class="org-title">CAMPEONATO ALTO DO CALHAU</div>
+              <div class="round-headline">RODADA ${rodada.numero} • RESULTADOS</div>
+            </div>
+          </div>
+          <div class="date-pill">${rodada.data} • ${rodada.diaSemana.toUpperCase()}</div>
+        </header>
+
+        <main class="main-grid">
+          <section class="panel panel-matches">
+            <h2 class="panel-title">
+              <span class="panel-title-left">PLACARES DA RODADA</span>
+            </h2>
+            <div class="matches-list">${matchesHtml}</div>
+          </section>
+
+          <div class="right-col">
+            <section class="panel panel-standings">
+              <h2 class="panel-title">
+                <span class="panel-title-left">CLASSIFICAÇÃO</span>
+                <span class="panel-title-note">G-4 vai às Semifinais</span>
+              </h2>
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th class="col-pos">#</th>
+                    <th class="col-team">Time</th>
+                    <th class="col-pts">P</th>
+                    <th>J</th>
+                    <th>V</th>
+                    <th>GP</th>
+                    <th>SG</th>
+                  </tr>
+                </thead>
+                <tbody>${standingsHtml}</tbody>
+              </table>
+            </section>
+
+            <section class="panel panel-scorers">
+              <h2 class="panel-title">
+                <span class="panel-title-left">
+                  <svg class="trophy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                  </svg>
+                  <span>${topScorers.length === 1 ? "ARTILHEIRO" : "ARTILHARIA TOP 3"}</span>
+                </span>
+              </h2>
+              <div class="scorers-list">${scorersHtml}</div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <span><strong>campeonato-aac.vercel.app</strong></span>
+          <span>Associação Alto do Calhau • Campo ao lado do Beer Bar</span>
+        </footer>
+      `;
+    })();
+  </script>
+</body>
+</html>

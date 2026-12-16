@@ -2985,3 +2985,96 @@ button {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Modal de Semifinais Definidas (Primeiro Acesso)
+   ========================================================================== */
+.modal-dialog-semis {
+  max-width: 540px;
+}
+
+.modal-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #22c55e);
+  margin-bottom: 4px;
+}
+
+.semis-popup-body {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.semis-popup-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.semis-popup-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted, #94a3b8);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.semis-popup-match {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.semis-popup-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.semis-popup-team.is-away {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.semis-popup-team-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.semis-popup-team-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary, #f8fafc);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.semis-popup-seed {
+  font-size: 0.72rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.semis-popup-vs {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-muted, #94a3b8);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.modal-footer-end {
+  justify-content: flex-end;
+}

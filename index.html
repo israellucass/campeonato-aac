@@ -563,6 +563,29 @@
     </div>
   </dialog>
 
+  <!-- Modal de Semifinais Definidas (Primeiro Acesso) -->
+  <dialog id="semifinals-dialog" class="modal-dialog modal-dialog-semis" aria-labelledby="semifinals-dialog-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Mata-Mata Definido</span>
+          <h3 id="semifinals-dialog-title">Semifinais do Campeonato</h3>
+          <p class="modal-subtitle" id="semifinals-dialog-subtitle">Confira os confrontos definidos para quinta-feira, 17/12.</p>
+        </div>
+        <button type="button" id="btn-close-semifinals" class="btn-icon-close" aria-label="Fechar janela">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="semifinals-dialog-body" class="semis-popup-body"></div>
+      <div class="modal-footer modal-footer-end">
+        <a href="#mata-mata" id="btn-semis-goto-bracket" class="btn btn-primary-sm">Ver chaveamento completo</a>
+      </div>
+    </div>
+  </dialog>
+
   <script src="campeonato-data.js"></script>
   <script src="app.js"></script>
 </body>

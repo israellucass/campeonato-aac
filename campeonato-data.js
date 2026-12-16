@@ -60,7 +60,7 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#F05A1F",
       corEscura: "#7A280A",
       cabecaDeChave: "Clebinho",
-      elenco: ["André (fixo)", "Luiz", "Jonas Marques", "Cleo", "Giuliano", "Cadidi", "Israel", "Igo", "Hugo"],
+      elenco: ["André (fixo)", "Luiz", "Jonas Marques", "Kekel", "Giuliano", "Cadidi", "Israel", "Igo", "Hugo"],
       lesionados: ["Luiz", "Hugo"]
     },
     {
@@ -160,7 +160,7 @@ window.CAMPEONATO_AAC_DATA = {
           fora: "monjauro",
           golsCasa: 2,
           golsFora: 1,
-          artilheirosCasa: ["Jonas", "Cleo"],
+          artilheirosCasa: ["Jonas", "Kekel"],
           artilheirosFora: ["Marcílio"],
           amarelosCasa: [],
           amarelosFora: ["Marcílio"]
@@ -231,7 +231,7 @@ window.CAMPEONATO_AAC_DATA = {
           golsCasa: 0,
           golsFora: 4,
           artilheirosCasa: [],
-          artilheirosFora: ["Cleo (3)", "Igo"],
+          artilheirosFora: ["Kekel (3)", "Igo"],
           amarelosCasa: ["Keno"],
           amarelosFora: ["Cadidi"],
           vermelhosCasa: ["Pedrinho"],
@@ -255,9 +255,36 @@ window.CAMPEONATO_AAC_DATA = {
       dataIso: "2026-12-15",
       diaSemana: "Terça-feira",
       jogos: [
-        { id: "r5-j1", horario: "20:00", casa: "maconhistas", fora: "monjauro", golsCasa: null, golsFora: null },
-        { id: "r5-j2", horario: "20:30", casa: "tadalados", fora: "alcoolatras", golsCasa: null, golsFora: null },
-        { id: "r5-j3", horario: "21:00", casa: "cachorro-preta", fora: "os-nao-transa", golsCasa: null, golsFora: null }
+        {
+          id: "r5-j1",
+          horario: "20:00",
+          casa: "maconhistas",
+          fora: "monjauro",
+          golsCasa: 4,
+          golsFora: 1,
+          artilheirosCasa: ["Garcia (2)", "Ramon", "Thiago (GC)"],
+          artilheirosFora: ["Marcílio"]
+        },
+        {
+          id: "r5-j2",
+          horario: "20:30",
+          casa: "tadalados",
+          fora: "alcoolatras",
+          golsCasa: 0,
+          golsFora: 0,
+          artilheirosCasa: [],
+          artilheirosFora: []
+        },
+        {
+          id: "r5-j3",
+          horario: "21:00",
+          casa: "cachorro-preta",
+          fora: "os-nao-transa",
+          golsCasa: 1,
+          golsFora: 2,
+          artilheirosCasa: ["Kekel"],
+          artilheirosFora: ["Raylson (2)"]
+        }
       ]
     }
   ],
