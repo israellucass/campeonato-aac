@@ -1188,6 +1188,7 @@
     const scorerKey = (s) => `${s.team?.id || "t"}::${s.name}`;
 
     let activeOffset = 0;
+    let prevOffset = 0;
     let isHovered = false;
     const prefersReducedMotion =
       typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1233,11 +1234,12 @@
         })
         .join("");
 
+      const DOT_STEP_PX = 14;
       const dotsHtml =
         tiedCount > 1
           ? `<span class="scorer-morph-dots" aria-hidden="true">${Array.from({ length: tiedCount })
-              .map((_, i) => `<span class="scorer-morph-dot ${i === activeOffset ? "is-active" : ""}"></span>`)
-              .join("")}</span>`
+              .map(() => `<span class="scorer-morph-dot"></span>`)
+              .join("")}<span class="scorer-morph-indicator" style="transform:translate3d(${(animate && !prefersReducedMotion ? prevOffset : activeOffset) * DOT_STEP_PX}px, 0, 0)"></span></span>`
           : "";
 
       els.scorersBanner.hidden = false;
@@ -1267,6 +1269,11 @@
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
+            const indicator = els.scorersBanner.querySelector(".scorer-morph-indicator");
+            if (indicator) {
+              indicator.style.transition = "transform 280ms cubic-bezier(0.77, 0, 0.175, 1)";
+              indicator.style.transform = `translate3d(${activeOffset * DOT_STEP_PX}px, 0, 0)`;
+            }
             targets.forEach((el) => {
               el.addEventListener(
                 "transitionend",
@@ -1297,6 +1304,11 @@
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
+            const indicator = els.scorersBanner.querySelector(".scorer-morph-indicator");
+            if (indicator) {
+              indicator.style.transition = "transform 280ms cubic-bezier(0.77, 0, 0.175, 1)";
+              indicator.style.transform = `translate3d(${activeOffset * DOT_STEP_PX}px, 0, 0)`;
+            }
             targets.forEach((el) => {
               if (!el.style.transform) return;
               el.addEventListener(
@@ -1327,6 +1339,7 @@
       };
       scorersMorphTimer = setInterval(() => {
         if (isHovered || document.hidden) return;
+        prevOffset = activeOffset;
         activeOffset = (activeOffset + 1) % tiedCount;
         paint(true);
       }, 3400);
