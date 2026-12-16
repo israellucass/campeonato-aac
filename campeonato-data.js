@@ -61,7 +61,7 @@ window.CAMPEONATO_AAC_DATA = {
       corEscura: "#7A280A",
       cabecaDeChave: "Clebinho",
       elenco: ["André (fixo)", "Luiz", "Jonas Marques", "Kekel", "Giuliano", "Cadidi", "Israel", "Igo", "Hugo"],
-      lesionados: ["Luiz", "Hugo"]
+      lesionados: ["Luiz"]
     },
     {
       id: "os-nao-transa",
