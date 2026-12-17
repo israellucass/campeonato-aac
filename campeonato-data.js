@@ -32,7 +32,7 @@ window.CAMPEONATO_AAC_DATA = {
       cor: "#19A957",
       corEscura: "#0E4D2B",
       cabecaDeChave: "Arthur",
-      elenco: ["Wilson (fixo)", "Kaio", "Ricardo M", "Jamil", "Garcia", "Ramon", "PTK", "Mateus Danone", "Zé Filho"]
+      elenco: ["Wilson (fixo)", "Kaio", "Ricardo M", "Jamil", "Garcia", "Ramon", "Peteka", "Mateus Danone", "Zé Filho"]
     },
     {
       id: "tadalados",
