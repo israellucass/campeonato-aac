@@ -3126,3 +3126,271 @@ button {
   color: var(--gold, #f5c518);
   font-weight: 800;
 }
+
+/* ==========================================================================
+   Modal de Grande Final (Personalizado com identidade dos finalistas)
+   ========================================================================== */
+.modal-dialog-final {
+  width: min(620px, calc(100vw - 24px));
+  background: #09152b;
+  border-color: rgba(245, 197, 24, 0.28);
+  overflow: hidden;
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  transform-origin: center;
+}
+
+@starting-style {
+  .modal-dialog-final[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  .modal-dialog-final[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.modal-dialog-final::backdrop {
+  background-color: rgba(3, 8, 17, 0.8);
+  backdrop-filter: blur(8px);
+  transition: opacity 200ms ease;
+}
+
+.final-popup-shell {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 38%, color-mix(in srgb, var(--c-home, #19a957) 30%, transparent) 0%, transparent 52%),
+    radial-gradient(circle at 88% 38%, color-mix(in srgb, var(--c-away, #06a3b8) 30%, transparent) 0%, transparent 52%),
+    radial-gradient(circle at 50% 0%, rgba(245, 197, 24, 0.14) 0%, transparent 48%),
+    linear-gradient(180deg, #0b1b38 0%, #071226 100%);
+}
+
+.final-popup-accent {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--c-home, #19a957) 0%, var(--gold, #f5c518) 50%, var(--c-away, #06a3b8) 100%);
+}
+
+.final-popup-content {
+  padding: 22px 24px 20px;
+  gap: 18px;
+}
+
+.final-popup-header {
+  align-items: flex-start;
+}
+
+.final-popup-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold, #f5c518);
+  margin-bottom: 4px;
+}
+
+.final-popup-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.5vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.final-popup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.final-popup-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 16px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(5, 12, 26, 0.42);
+}
+
+.final-popup-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.final-popup-crest {
+  width: 78px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 96% 14%, 96% 62%, 50% 100%, 4% 62%, 4% 14%);
+  background: linear-gradient(155deg, var(--team-c1) 0%, var(--team-c2) 100%);
+  color: #ffffff;
+  filter: drop-shadow(0 12px 22px color-mix(in srgb, var(--team-c1) 48%, rgba(0, 0, 0, 0.65)));
+}
+
+.final-popup-crest .team-badge-icon {
+  width: 56%;
+  height: 56%;
+}
+
+.final-popup-team-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.6vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #f8fafc;
+}
+
+.final-popup-team-record {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #c6d5ea;
+}
+
+.final-popup-team-path {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #94a3b8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--team-c1) 14%, rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--team-c1) 34%, transparent);
+}
+
+.final-popup-vs-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.final-popup-vs {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--gold, #f5c518);
+  background: radial-gradient(circle at 30% 30%, #1d3563 0%, #0b1933 100%);
+  border: 2px solid rgba(245, 197, 24, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.final-popup-date {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold, #f5c518);
+  white-space: nowrap;
+}
+
+.final-popup-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(245, 197, 24, 0.08);
+  border: 1px solid rgba(245, 197, 24, 0.24);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.final-popup-meta-sep {
+  color: rgba(245, 197, 24, 0.55);
+}
+
+.final-popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.final-popup-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.final-popup-cta {
+  background: linear-gradient(135deg, #f5c518 0%, #eab308 100%);
+  color: #071226;
+  border-color: rgba(255, 255, 255, 0.25);
+  font-weight: 800;
+}
+
+.final-popup-cta:hover {
+  background: linear-gradient(135deg, #fde047 0%, #f5c518 100%);
+  color: #071226;
+}
+
+@media (max-width: 520px) {
+  .final-popup-content {
+    padding: 18px 16px 16px;
+  }
+
+  .final-popup-stage {
+    gap: 8px;
+    padding: 16px 10px;
+  }
+
+  .final-popup-crest {
+    width: 62px;
+    height: 68px;
+  }
+
+  .final-popup-vs {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+
+  .final-popup-team-path {
+    font-size: 0.66rem;
+    padding: 3px 7px;
+  }
+
+  .final-popup-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-dialog-final {
+    transition: opacity 200ms ease;
+  }
+  @starting-style {
+    .modal-dialog-final[open] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}

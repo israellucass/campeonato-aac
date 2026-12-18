@@ -1746,34 +1746,64 @@ window.CAMPEONATO_AAC_DATA = ${JSON.stringify(appState.data, null, 2)};
 
     const dateLabel = FINAL_DATE_OPTIONS[fin.match.opcaoData] || FINAL_DATE_OPTIONS["sabado"];
     const timeLabel = fin.match.horario || "16:30";
+    const timeFormatted = timeLabel.replace(":", "h");
+
+    // Injeta as cores oficiais dos finalistas no modal
+    dialog.style.setProperty("--c-home", fin.home.cor);
+    dialog.style.setProperty("--c-away", fin.away.cor);
+
+    const rowMap = new Map(standings.rows.map((r) => [r.team.id, r]));
+    const homeRow = rowMap.get(fin.home.id);
+    const awayRow = rowMap.get(fin.away.id);
+
+    const formatSemiPath = (sf) => {
+      if (!sf || !isMatchPlayed(sf.match) || !sf.result?.winner) return "Finalista";
+      const winnerIsHome = sf.result.winner.id === sf.home?.id;
+      const opp = winnerIsHome ? sf.away : sf.home;
+      const score = `${sf.match.golsCasa}×${sf.match.golsFora}`;
+      const penText =
+        Number.isInteger(sf.match.penCasa) && Number.isInteger(sf.match.penFora)
+          ? ` (${winnerIsHome ? sf.match.penCasa : sf.match.penFora}×${winnerIsHome ? sf.match.penFora : sf.match.penCasa} pên.)`
+          : "";
+      return `SF: ${score}${penText} vs ${opp?.nome || ""}`;
+    };
+
+    const renderCrest = (team) => {
+      const icon = TEAM_SHIELD_ICONS[team.id] || escapeHtml(team.sigla);
+      return `<div class="final-popup-crest" style="--team-c1:${escapeHtml(team.cor)};--team-c2:${escapeHtml(team.corEscura)}" aria-hidden="true">${icon}</div>`;
+    };
+
+    const formatRecord = (row) => (row ? `${row.pts} pts • ${row.v}V ${row.e}E ${row.d}D` : "");
 
     if (subtitle) {
-      subtitle.textContent = `${dateLabel} • ${timeLabel.replace(":", "h")} • Campo ao lado do Beer Bar.`;
+      subtitle.textContent = "A taça do Alto do Calhau está em jogo.";
     }
 
     body.innerHTML = `
-      <div class="semis-popup-card">
-        <div class="semis-popup-card-head">
-          <span>${escapeHtml(fin.match.titulo)}</span>
-          <span>${escapeHtml(dateLabel)} • ${escapeHtml(timeLabel)}</span>
+      <div class="final-popup-stage">
+        <div class="final-popup-team" style="--team-c1:${escapeHtml(fin.home.cor)}">
+          ${renderCrest(fin.home)}
+          <span class="final-popup-team-name">${escapeHtml(fin.home.nome)}</span>
+          <span class="final-popup-team-record">${escapeHtml(formatRecord(homeRow))}</span>
+          <span class="final-popup-team-path">${escapeHtml(formatSemiPath(bracket.sf1))}</span>
         </div>
-        <div class="semis-popup-match">
-          <div class="semis-popup-team">
-            ${renderTeamBadge(fin.home, true)}
-            <div class="semis-popup-team-info">
-              <span class="semis-popup-team-name">${escapeHtml(fin.home.nome)}</span>
-              <span class="semis-popup-seed">Vencedor SF 1</span>
-            </div>
-          </div>
-          <span class="semis-popup-vs">VS</span>
-          <div class="semis-popup-team is-away">
-            ${renderTeamBadge(fin.away, true)}
-            <div class="semis-popup-team-info">
-              <span class="semis-popup-team-name">${escapeHtml(fin.away.nome)}</span>
-              <span class="semis-popup-seed">Vencedor SF 2</span>
-            </div>
-          </div>
+        <div class="final-popup-vs-wrap">
+          <span class="final-popup-vs">VS</span>
+          <span class="final-popup-date">${escapeHtml(timeFormatted)}</span>
         </div>
+        <div class="final-popup-team" style="--team-c1:${escapeHtml(fin.away.cor)}">
+          ${renderCrest(fin.away)}
+          <span class="final-popup-team-name">${escapeHtml(fin.away.nome)}</span>
+          <span class="final-popup-team-record">${escapeHtml(formatRecord(awayRow))}</span>
+          <span class="final-popup-team-path">${escapeHtml(formatSemiPath(bracket.sf2))}</span>
+        </div>
+      </div>
+      <div class="final-popup-meta-strip">
+        <span>${escapeHtml(dateLabel)}</span>
+        <span class="final-popup-meta-sep">•</span>
+        <span>${escapeHtml(timeFormatted)}</span>
+        <span class="final-popup-meta-sep">•</span>
+        <span>Campo ao lado do Beer Bar</span>
       </div>
     `;
 
