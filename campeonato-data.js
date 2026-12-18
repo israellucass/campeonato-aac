@@ -300,10 +300,12 @@ window.CAMPEONATO_AAC_DATA = {
           horario: "20:00",
           seedCasa: 1,
           seedFora: 4,
-          golsCasa: null,
-          golsFora: null,
+          golsCasa: 2,
+          golsFora: 1,
           penCasa: null,
-          penFora: null
+          penFora: null,
+          artilheirosCasa: ["Garcia", "Israel (GC)"],
+          artilheirosFora: ["Jonas"]
         },
         {
           id: "sf-2",
@@ -311,10 +313,12 @@ window.CAMPEONATO_AAC_DATA = {
           horario: "20:30",
           seedCasa: 2,
           seedFora: 3,
-          golsCasa: null,
-          golsFora: null,
-          penCasa: null,
-          penFora: null
+          golsCasa: 0,
+          golsFora: 0,
+          penCasa: 3,
+          penFora: 4,
+          artilheirosCasa: [],
+          artilheirosFora: []
         }
       ]
     },

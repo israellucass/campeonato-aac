@@ -1674,6 +1674,7 @@ window.CAMPEONATO_AAC_DATA = ${JSON.stringify(appState.data, null, 2)};
     const sf2 = bracket.sf2;
 
     if (!sf1.home || !sf1.away || !sf2.home || !sf2.away) return;
+    if (isMatchPlayed(sf1.match) || isMatchPlayed(sf2.match)) return;
 
     if (subtitle) {
       subtitle.textContent = `Confrontos definidos para ${semifinais.diaSemana.toLowerCase()}, ${semifinais.data}.`;
