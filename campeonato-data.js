@@ -325,8 +325,8 @@ window.CAMPEONATO_AAC_DATA = {
     final: {
       id: "grande-final",
       titulo: "Grande Final",
-      opcaoData: "a-definir", // "a-definir" | "sexta" (18/12) | "sabado" (19/12)
-      horario: "20:00",
+      opcaoData: "sabado", // "a-definir" | "sexta" (18/12) | "sabado" (19/12)
+      horario: "16:30",
       golsCasa: null,
       golsFora: null,
       penCasa: null,

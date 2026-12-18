@@ -1725,7 +1725,77 @@ window.CAMPEONATO_AAC_DATA = ${JSON.stringify(appState.data, null, 2)};
     dialog.showModal();
   }
 
+  const FINAL_POPUP_STORAGE_KEY = "campeonato_aac_final_popup_seen";
+
+  function maybeShowFinalPopup() {
+    const dialog = document.getElementById("final-dialog");
+    const body = document.getElementById("final-dialog-body");
+    const subtitle = document.getElementById("final-dialog-subtitle");
+    const btnClose = document.getElementById("btn-close-final");
+    const btnGoto = document.getElementById("btn-final-goto-bracket");
+
+    if (!dialog || !body || typeof dialog.showModal !== "function") return;
+    if (localStorage.getItem(FINAL_POPUP_STORAGE_KEY)) return;
+
+    const standings = computeStandings();
+    const bracket = computeBracket(standings);
+    const fin = bracket.final;
+
+    if (!fin.home || !fin.away) return;
+    if (isMatchPlayed(fin.match)) return;
+
+    const dateLabel = FINAL_DATE_OPTIONS[fin.match.opcaoData] || FINAL_DATE_OPTIONS["sabado"];
+    const timeLabel = fin.match.horario || "16:30";
+
+    if (subtitle) {
+      subtitle.textContent = `${dateLabel} • ${timeLabel.replace(":", "h")} • Campo ao lado do Beer Bar.`;
+    }
+
+    body.innerHTML = `
+      <div class="semis-popup-card">
+        <div class="semis-popup-card-head">
+          <span>${escapeHtml(fin.match.titulo)}</span>
+          <span>${escapeHtml(dateLabel)} • ${escapeHtml(timeLabel)}</span>
+        </div>
+        <div class="semis-popup-match">
+          <div class="semis-popup-team">
+            ${renderTeamBadge(fin.home, true)}
+            <div class="semis-popup-team-info">
+              <span class="semis-popup-team-name">${escapeHtml(fin.home.nome)}</span>
+              <span class="semis-popup-seed">Vencedor SF 1</span>
+            </div>
+          </div>
+          <span class="semis-popup-vs">VS</span>
+          <div class="semis-popup-team is-away">
+            ${renderTeamBadge(fin.away, true)}
+            <div class="semis-popup-team-info">
+              <span class="semis-popup-team-name">${escapeHtml(fin.away.nome)}</span>
+              <span class="semis-popup-seed">Vencedor SF 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const markSeenAndClose = () => {
+      localStorage.setItem(FINAL_POPUP_STORAGE_KEY, "1");
+      if (dialog.open) dialog.close();
+    };
+
+    if (btnClose) btnClose.addEventListener("click", markSeenAndClose);
+    if (btnGoto) btnGoto.addEventListener("click", markSeenAndClose);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) markSeenAndClose();
+    });
+    dialog.addEventListener("cancel", () => {
+      localStorage.setItem(FINAL_POPUP_STORAGE_KEY, "1");
+    });
+
+    dialog.showModal();
+  }
+
   syncTopbarScroll();
   renderAll();
   maybeShowSemifinalsPopup();
+  maybeShowFinalPopup();
 })();
