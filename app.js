@@ -451,19 +451,47 @@
 
     // 4. Grande Final pendente
     const fin = bracket.final.match;
+    const home = bracket.final.home;
+    const away = bracket.final.away;
     const dateText = FINAL_DATE_OPTIONS[fin.opcaoData] || FINAL_DATE_OPTIONS["a-definir"];
+    const timeFormatted = (fin.horario || "16:30").replace(":", "h");
+    const rowMap = new Map(standings.rows.map((r) => [r.team.id, r]));
+    const homeRow = rowMap.get(home.id);
+    const awayRow = rowMap.get(away.id);
+    const recordText = (row) => (row ? `${row.pts} pts • ${row.v}V ${row.e}E ${row.d}D` : "");
+    const crest = (team) => {
+      const icon = TEAM_SHIELD_ICONS[team.id] || escapeHtml(team.sigla);
+      return `<span class="final-banner-crest" style="--team-c1:${escapeHtml(team.cor)};--team-c2:${escapeHtml(team.corEscura)}" aria-hidden="true">${icon}</span>`;
+    };
+
+    els.spotlightCard.className = "matchday-strip is-final-spotlight";
+    els.spotlightCard.style.setProperty("--c-home", home.cor);
+    els.spotlightCard.style.setProperty("--c-away", away.cor);
     els.spotlightCard.innerHTML = `
-      <div class="strip-head">
-        <h2 class="strip-title">Grande final</h2>
-        <span class="strip-meta is-upcoming">${escapeHtml(dateText)}</span>
-      </div>
-      <div class="strip-matches is-one">
-        <div class="strip-match">
-          <span class="strip-time">${escapeHtml(fin.horario)}</span>
-          <div class="strip-pairing">
-            <span class="strip-team">${escapeHtml(bracket.final.home.nome)}</span>
-            <span class="strip-score">x</span>
-            <span class="strip-team">${escapeHtml(bracket.final.away.nome)}</span>
+      <div class="final-banner-accent" aria-hidden="true"></div>
+      <div class="final-banner-inner">
+        <div class="final-banner-head">
+          <div class="final-banner-title-wrap">
+            <span class="final-banner-kicker">Decisão do Campeonato</span>
+            <h2 class="final-banner-title">Grande Final</h2>
+          </div>
+          <span class="final-banner-pill">${escapeHtml(dateText)} • ${escapeHtml(timeFormatted)}</span>
+        </div>
+        <div class="final-banner-stage">
+          <div class="final-banner-team is-home">
+            ${crest(home)}
+            <div class="final-banner-team-info">
+              <span class="final-banner-team-name">${escapeHtml(home.nome)}</span>
+              <span class="final-banner-team-record">${escapeHtml(recordText(homeRow))}</span>
+            </div>
+          </div>
+          <span class="final-banner-vs" aria-hidden="true">VS</span>
+          <div class="final-banner-team is-away">
+            <div class="final-banner-team-info">
+              <span class="final-banner-team-name">${escapeHtml(away.nome)}</span>
+              <span class="final-banner-team-record">${escapeHtml(recordText(awayRow))}</span>
+            </div>
+            ${crest(away)}
           </div>
         </div>
       </div>

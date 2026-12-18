@@ -3394,3 +3394,210 @@ button {
     }
   }
 }
+
+/* ==========================================================================
+   Banner em destaque — Grande Final (#spotlight-card.is-final-spotlight)
+   ========================================================================== */
+.matchday-strip.is-final-spotlight {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-color: rgba(245, 197, 24, 0.42);
+  background:
+    radial-gradient(circle at 14% 58%, color-mix(in srgb, var(--c-home, #19a957) 26%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 86% 58%, color-mix(in srgb, var(--c-away, #06a3b8) 26%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 50% 0%, rgba(245, 197, 24, 0.16) 0%, transparent 52%),
+    linear-gradient(180deg, #0d1f3f 0%, #08142a 100%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+.final-banner-accent {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--c-home, #19a957) 0%, var(--gold, #f5c518) 50%, var(--c-away, #06a3b8) 100%);
+}
+
+.final-banner-inner {
+  padding: 18px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.final-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.final-banner-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.final-banner-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 197, 24, 0.88);
+}
+
+.final-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gold, #f5c518);
+}
+
+.final-banner-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(245, 197, 24, 0.14);
+  border: 1px solid rgba(245, 197, 24, 0.42);
+  color: #fef08a;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.final-banner-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(4, 10, 22, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.final-banner-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.final-banner-team.is-home {
+  justify-content: flex-start;
+  text-align: right;
+  flex-direction: row-reverse;
+}
+
+.final-banner-team.is-away {
+  justify-content: flex-end;
+  text-align: left;
+  flex-direction: row-reverse;
+}
+
+.final-banner-team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.final-banner-team-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.9vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.final-banner-team-record {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c6d5ea;
+}
+
+.final-banner-crest {
+  width: 52px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(50% 0%, 96% 14%, 96% 62%, 50% 100%, 4% 62%, 4% 14%);
+  background: linear-gradient(155deg, var(--team-c1) 0%, var(--team-c2) 100%);
+  color: #ffffff;
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--team-c1) 45%, rgba(0, 0, 0, 0.55)));
+}
+
+.final-banner-crest .team-badge-icon {
+  width: 56%;
+  height: 56%;
+}
+
+.final-banner-vs {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--gold, #f5c518);
+  background: radial-gradient(circle at 30% 30%, #1d3563 0%, #0b1933 100%);
+  border: 2px solid rgba(245, 197, 24, 0.55);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 680px) {
+  .final-banner-inner {
+    padding: 16px 14px 16px;
+  }
+
+  .final-banner-stage {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    padding: 14px 10px;
+  }
+
+  .final-banner-team,
+  .final-banner-team.is-home,
+  .final-banner-team.is-away {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .final-banner-team.is-away {
+    flex-direction: column-reverse;
+  }
+
+  .final-banner-crest {
+    width: 44px;
+    height: 48px;
+  }
+
+  .final-banner-vs {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+
+  .final-banner-team-name {
+    font-size: 1.2rem;
+  }
+
+  .final-banner-team-record {
+    font-size: 0.7rem;
+  }
+}
