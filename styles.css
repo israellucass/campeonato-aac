@@ -1978,6 +1978,21 @@ button {
   color: var(--text-muted);
 }
 
+.ko-team-scorers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.ko-team-scorers .event-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
 .ko-score-box {
   display: flex;
   align-items: center;

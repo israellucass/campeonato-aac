@@ -689,17 +689,6 @@
                 </div>
               `;
 
-            const formatScorerList = (list) =>
-              list
-                .map((entry) => {
-                  const isPen = /\(p(en\.?)?\)/i.test(entry);
-                  const clean = escapeHtml(entry.replace(/\s*\(p(en\.?)?\)\s*/gi, "").trim());
-                  return isPen
-                    ? `<span class="scorer-entry">${clean} ${ICON_PENALTY}</span>`
-                    : `<span class="scorer-entry">${clean}</span>`;
-                })
-                .join(", ");
-
             const scorersCasa = Array.isArray(jogo.artilheirosCasa) ? jogo.artilheirosCasa : [];
             const scorersFora = Array.isArray(jogo.artilheirosFora) ? jogo.artilheirosFora : [];
             const hasScorers = scorersCasa.length > 0 || scorersFora.length > 0;
@@ -791,13 +780,25 @@
     els.roundsList.innerHTML = html;
   }
 
+  function formatScorerList(list) {
+    return list
+      .map((entry) => {
+        const isPen = /\(p(en\.?)?\)/i.test(entry);
+        const clean = escapeHtml(entry.replace(/\s*\(p(en\.?)?\)\s*/gi, "").trim());
+        return isPen
+          ? `<span class="scorer-entry">${clean} ${ICON_PENALTY}</span>`
+          : `<span class="scorer-entry">${clean}</span>`;
+      })
+      .join(", ");
+  }
+
   function renderKnockoutCard({ id, scope, title, dateLabel, horario, home, away, seedHomeLabel, seedAwayLabel, match, result, isFinal, isProvisional }) {
     const played = isMatchPlayed(match);
     const homeWon = result.winner && home && result.winner.id === home.id;
     const awayWon = result.winner && away && result.winner.id === away.id;
     const isTied = played && match.golsCasa === match.golsFora;
 
-    const renderSlot = (team, seedLabel, sideKey, penKey, isWinner, goalsVal, penVal) => {
+    const renderSlot = (team, seedLabel, sideKey, penKey, isWinner, goalsVal, penVal, sideScorers) => {
       const teamNameHtml = team
         ? `<span class="ko-team-name">${escapeHtml(team.nome)}</span>`
         : `<span class="ko-team-name is-tbd">${escapeHtml(seedLabel)}</span>`;
@@ -827,6 +828,12 @@
           ? `<span class="pen-tag">(${penVal} pên.)</span>`
           : "";
 
+      const scorersList = Array.isArray(sideScorers) ? sideScorers : [];
+      const scorersLine =
+        !appState.editMode && scorersList.length > 0
+          ? `<span class="ko-team-scorers">${ICON_GOAL} ${formatScorerList(scorersList)}</span>`
+          : "";
+
       return `
         <div class="ko-slot ${isWinner ? "is-winner" : ""}">
           <div class="ko-slot-team">
@@ -834,6 +841,7 @@
             <div class="ko-team-label">
               ${teamNameHtml}
               ${subHtml}
+              ${scorersLine}
             </div>
           </div>
           <div class="ko-score-box">
@@ -919,8 +927,8 @@
           <span class="ko-meta">${escapeHtml(dateLabel)}, ${escapeHtml(horario)}</span>
         </div>
         <div class="ko-teams">
-          ${renderSlot(home, seedHomeLabel, "golsCasa", "penCasa", homeWon, match.golsCasa, match.penCasa)}
-          ${renderSlot(away, seedAwayLabel, "golsFora", "penFora", awayWon, match.golsFora, match.penFora)}
+          ${renderSlot(home, seedHomeLabel, "golsCasa", "penCasa", homeWon, match.golsCasa, match.penCasa, match.artilheirosCasa)}
+          ${renderSlot(away, seedAwayLabel, "golsFora", "penFora", awayWon, match.golsFora, match.penFora, match.artilheirosFora)}
         </div>
         ${penaltiesHtml}
         ${finalDateControlHtml}
@@ -1160,6 +1168,12 @@
         addScorers(jogo.artilheirosCasa, jogo.casa);
         addScorers(jogo.artilheirosFora, jogo.fora);
       }
+    }
+
+    const bracket = computeBracket(standings);
+    for (const matchInfo of [bracket.sf1, bracket.sf2, bracket.final]) {
+      if (matchInfo.home) addScorers(matchInfo.match.artilheirosCasa, matchInfo.home.id);
+      if (matchInfo.away) addScorers(matchInfo.match.artilheirosFora, matchInfo.away.id);
     }
 
     return Array.from(totals.values()).sort((a, b) => {

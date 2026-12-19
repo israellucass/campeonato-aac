@@ -327,10 +327,12 @@ window.CAMPEONATO_AAC_DATA = {
       titulo: "Grande Final",
       opcaoData: "sabado", // "a-definir" | "sexta" (18/12) | "sabado" (19/12)
       horario: "16:30",
-      golsCasa: null,
-      golsFora: null,
+      golsCasa: 2,
+      golsFora: 3,
       penCasa: null,
-      penFora: null
+      penFora: null,
+      artilheirosCasa: ["Garcia (2)"],
+      artilheirosFora: ["Ronilson", "Raylson", "Peteka (GC)"]
     }
   }
 };
