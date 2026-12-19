@@ -331,7 +331,7 @@ window.CAMPEONATO_AAC_DATA = {
       golsFora: 3,
       penCasa: null,
       penFora: null,
-      artilheirosCasa: ["Garcia (2)"],
+      artilheirosCasa: ["Garcia", "Peteka"],
       artilheirosFora: ["Ronilson", "Raylson", "Peteka (GC)"]
     }
   }
